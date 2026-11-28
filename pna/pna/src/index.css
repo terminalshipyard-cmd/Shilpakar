@@ -1,0 +1,251 @@
+/* Hallmark · v2.0.0 · target: Prashidhda & Associates · redesign: full (glass + 3D CA architecture) · brand: #00254c / #fd933f / #faf8ff */
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  --pna-primary: #00254c;
+  --pna-primary-container: #0f3b6c;
+  --pna-on-primary: #ffffff;
+  --pna-on-primary-container: #83a6de;
+  --pna-secondary: #954a00;
+  --pna-secondary-container: #fd933f;
+  --pna-secondary-fixed-dim: #ffb785;
+  --pna-surface: #faf8ff;
+  --pna-surface-low: #f2f3ff;
+  --pna-surface-high: #e2e7ff;
+  --pna-on-surface: #131b2e;
+  --pna-on-surface-variant: #43474f;
+  --pna-outline-variant: #c3c6d0;
+  --pna-glass-bg: rgba(255, 255, 255, 0.68);
+  --pna-glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --pna-glass-border: rgba(255, 255, 255, 0.72);
+  --pna-glass-edge: rgba(0, 37, 76, 0.08);
+  --pna-glass-dark-bg: rgba(0, 37, 76, 0.78);
+  --pna-glass-dark-border: rgba(255, 255, 255, 0.16);
+  --pna-font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --pna-font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+}
+
+/* ─── Material Symbols base ────────────────────────────────── */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Base resets ──────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--pna-font-body);
+  background-color: var(--pna-surface);
+  color: var(--pna-on-surface);
+  letter-spacing: -0.011em;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--pna-font-display);
+  letter-spacing: -0.025em;
+}
+
+/* Instant accessible focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--pna-secondary-container);
+  outline-offset: 2px;
+  transition: none;
+}
+
+/* ─── Scrollbar hidden ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Chartered Accountancy Architectural Canvas ───────────── */
+.ca-ledger-bg {
+  background-color: var(--pna-surface);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% 8%, rgba(15, 59, 108, 0.075), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 88% 18%, rgba(253, 147, 63, 0.09), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 75% 82%, rgba(0, 37, 76, 0.055), transparent 65%),
+    linear-gradient(to right, rgba(0, 37, 76, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 37, 76, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+.ca-ledger-dark {
+  background-color: var(--pna-primary);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 82% 15%, rgba(253, 147, 63, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 55% at 15% 85%, rgba(131, 166, 222, 0.14), transparent 60%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+
+/* ─── Glassmorphism Surfaces ───────────────────────────────── */
+.glass-panel {
+  background: var(--pna-glass-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--pna-glass-border);
+  box-shadow:
+    0 12px 32px -12px rgba(0, 37, 76, 0.10),
+    0 1px 0 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+.glass-panel-strong {
+  background: var(--pna-glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--pna-glass-border);
+  box-shadow:
+    0 16px 40px -14px rgba(0, 37, 76, 0.12),
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.glass-panel-dark {
+  background: var(--pna-glass-dark-bg);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid var(--pna-glass-dark-border);
+  box-shadow:
+    0 24px 48px -16px rgba(0, 18, 40, 0.45),
+    0 1px 0 0 rgba(255, 255, 255, 0.18) inset;
+}
+
+/* ─── 3D Modeling Stage & Volumetric Depth ─────────────────── */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.card-3d-tilt {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease;
+  will-change: transform;
+}
+
+.card-3d-tilt:hover {
+  transform: translateY(-4px) rotateX(2deg) rotateY(-1.5deg);
+  box-shadow:
+    0 20px 44px -14px rgba(0, 37, 76, 0.16),
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 28px);
+  }
+  50% {
+    transform: translate3d(0, -6px, 28px);
+  }
+}
+
+.float-3d-layer {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* ─── 3D Tactile Buttons (Popup on Hover + Depress on Press) ─ */
+.btn-3d-primary {
+  box-shadow:
+    0 4px 0 0 #c96818,
+    0 10px 22px -6px rgba(253, 147, 63, 0.48),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+}
+
+.btn-3d-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 0 #c96818,
+    0 16px 28px -6px rgba(253, 147, 63, 0.56),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-3d-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 0 #c96818,
+    0 3px 8px -2px rgba(253, 147, 63, 0.38),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-3d-glass {
+  background: var(--pna-glass-bg-strong);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 4px 0 0 rgba(0, 37, 76, 0.14),
+    0 10px 22px -8px rgba(0, 37, 76, 0.14),
+    inset 0 1px 0 0 #ffffff;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+}
+
+.btn-3d-glass:hover {
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 0 rgba(0, 37, 76, 0.16),
+    0 16px 28px -8px rgba(0, 37, 76, 0.18),
+    inset 0 1px 0 0 #ffffff;
+}
+
+.btn-3d-glass:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 0 rgba(0, 37, 76, 0.14),
+    0 3px 8px -2px rgba(0, 37, 76, 0.10),
+    inset 0 1px 0 0 #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-3d-tilt,
+  .card-3d-tilt:hover,
+  .btn-3d-primary,
+  .btn-3d-primary:hover,
+  .btn-3d-primary:active,
+  .btn-3d-glass,
+  .btn-3d-glass:hover,
+  .btn-3d-glass:active {
+    transform: none;
+    transition: none;
+  }
+  .float-3d-layer {
+    animation: none;
+  }
+}
