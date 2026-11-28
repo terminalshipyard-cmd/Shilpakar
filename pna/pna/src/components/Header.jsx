@@ -208,11 +208,11 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
 
       {/* Mobile Floating Glass Drawer */}
       {mobileOpen && (
-        <div className="pointer-events-auto lg:hidden max-w-[1380px] mx-auto mt-2 rounded-2xl glass-panel-strong px-4 py-3 flex flex-col gap-1 max-h-[80vh] overflow-y-auto shadow-[0_24px_48px_-12px_rgba(0,37,76,0.22)]">
+        <div className="pointer-events-auto lg:hidden max-w-[1380px] mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-2xl border border-primary/10 px-4 py-3.5 flex flex-col gap-1 max-h-[80vh] overflow-y-auto shadow-[0_24px_48px_-12px_rgba(0,37,76,0.24)]">
           <a
             href="#"
-            className={`px-3 py-2.5 rounded-xl font-body-md text-sm transition-colors ${
-              currentPage === 'home' ? 'bg-white/90 text-primary font-semibold shadow-sm' : 'text-on-surface-variant hover:bg-white/60'
+            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${
+              currentPage === 'home' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
             }`}
             onClick={(e) => handleNavClick(e, 'home')}
           >
@@ -223,44 +223,53 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
           <div className="py-1">
             <button
               onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-              className="w-full px-3 py-2.5 rounded-xl flex items-center justify-between font-body-md text-sm text-on-surface-variant hover:bg-white/60 transition-colors cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between font-body-md text-[15px] text-primary/85 font-medium hover:bg-primary/5 transition-colors cursor-pointer"
               type="button"
             >
               <span className={isServicesActive ? 'text-primary font-semibold' : ''}>
                 Services (9 Practice Areas)
               </span>
-              <span className={`material-symbols-outlined text-[20px] transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`}>
+              <span className={`material-symbols-outlined text-[20px] text-primary transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`}>
                 expand_more
               </span>
             </button>
             {mobileServicesOpen && (
-              <div className="pl-3 pt-1 flex flex-col gap-0.5">
+              <div className="mt-1.5 p-2 rounded-xl bg-surface-container-low/90 border border-primary/10 flex flex-col gap-1">
                 <a
                   href="#"
                   onClick={(e) => handleNavClick(e, 'services')}
-                  className="px-3 py-1.5 text-xs text-secondary font-medium rounded-lg hover:bg-white/60"
+                  className="px-3 py-2 text-sm text-secondary font-semibold rounded-lg hover:bg-white transition-colors"
                 >
                   View all services
                 </a>
-                {servicesData.map((s) => (
-                  <a
-                    key={s.id}
-                    href="#"
-                    onClick={(e) => handleServiceSelect(e, s.id)}
-                    className="px-3 py-1.5 text-xs text-on-surface-variant hover:text-primary hover:bg-white/60 rounded-lg flex items-center gap-2"
-                  >
-                    <span className="material-symbols-outlined text-[16px] text-secondary">{s.icon}</span>
-                    <span className="truncate">{s.title}</span>
-                  </a>
-                ))}
+                {servicesData.map((s) => {
+                  const isActive = currentPage === 'service-detail' && selectedServiceId === s.id;
+                  return (
+                    <a
+                      key={s.id}
+                      href="#"
+                      onClick={(e) => handleServiceSelect(e, s.id)}
+                      className={`px-3 py-2 text-sm leading-snug rounded-lg flex items-center gap-2.5 transition-colors ${
+                        isActive
+                          ? 'bg-white text-primary font-semibold shadow-sm'
+                          : 'text-primary/90 font-medium hover:bg-white/80 hover:text-primary'
+                      }`}
+                    >
+                      <span className="w-7 h-7 rounded-lg bg-white border border-primary/10 flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-[16px] text-secondary">{s.icon}</span>
+                      </span>
+                      <span>{s.title}</span>
+                    </a>
+                  );
+                })}
               </div>
             )}
           </div>
 
           <a
             href="#"
-            className={`px-3 py-2.5 rounded-xl font-body-md text-sm transition-colors ${
-              currentPage === 'about' ? 'bg-white/90 text-primary font-semibold shadow-sm' : 'text-on-surface-variant hover:bg-white/60'
+            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${
+              currentPage === 'about' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
             }`}
             onClick={(e) => handleNavClick(e, 'about')}
           >
@@ -269,8 +278,8 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
 
           <a
             href="#"
-            className={`px-3 py-2.5 rounded-xl font-body-md text-sm transition-colors ${
-              currentPage === 'team' ? 'bg-white/90 text-primary font-semibold shadow-sm' : 'text-on-surface-variant hover:bg-white/60'
+            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${
+              currentPage === 'team' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
             }`}
             onClick={(e) => handleNavClick(e, 'team')}
           >
@@ -279,8 +288,8 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
 
           <a
             href="#"
-            className={`px-3 py-2.5 rounded-xl font-body-md text-sm transition-colors ${
-              currentPage === 'contact' ? 'bg-white/90 text-primary font-semibold shadow-sm' : 'text-on-surface-variant hover:bg-white/60'
+            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${
+              currentPage === 'contact' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
             }`}
             onClick={(e) => handleNavClick(e, 'contact')}
           >
