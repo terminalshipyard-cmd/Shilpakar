@@ -129,10 +129,10 @@ export default function Footer({ setCurrentPage, onSelectService }) {
                   mail
                 </span>
                 <a
-                  href="mailto:infocapna@gmail.com"
+                  href="mailto:info@capna.com.np"
                   className="hover:text-on-primary transition-colors"
                 >
-                  infocapna@gmail.com
+                  info@capna.com.np
                 </a>
               </div>
               <div className="flex items-start gap-space-xs">

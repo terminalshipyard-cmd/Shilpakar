@@ -135,7 +135,7 @@ export default function ContactUs() {
                     href="mailto:infocapna@gmail.com"
                     className="font-title-md text-title-md text-primary font-semibold hover:text-secondary hover:underline transition-colors"
                   >
-                    infocapna@gmail.com
+                    info@capna.com.np
                   </a>
                 </div>
               </div>
@@ -157,7 +157,7 @@ export default function ContactUs() {
                 <div>
                   <div className="font-label-md text-label-md text-on-surface-variant">Office</div>
                   <a
-                    href="https://maps.google.com/?q=Kathmandu+Nepal"
+                    href="https://www.google.com/maps/search/?api=1&query=Arthabrikshya+Management+Nepal+Pvt.+Ltd.,Kathmandu"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-title-md text-title-md text-primary font-semibold hover:text-secondary hover:underline inline-flex items-center gap-1 transition-colors"
@@ -167,6 +167,18 @@ export default function ContactUs() {
                     <span className="material-symbols-outlined text-[16px] text-outline">open_in_new</span>
                   </a>
                 </div>
+              </div>
+
+              {/* Embedded Google Map */}
+              <div className="mt-space-sm p-2 rounded-2xl glass-panel overflow-hidden">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7065.49322844453!2d85.29933939757309!3d27.694225321449295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb192ed11e2ea3%3A0x8a81678f89c9e148!2sArthabrikshya%20Management%20Nepal%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1795933701302!5m2!1sen!2snp"
+                  title="Prashidhda & Associates Office Location"
+                  className="w-full h-[260px] rounded-xl border-0 block"
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
               </div>
             </div>
           </div>

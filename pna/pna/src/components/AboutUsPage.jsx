@@ -39,7 +39,8 @@ const credentials = [
   },
 ];
 
-const LOCATION_MAP_URL = 'https://maps.google.com/?q=Kathmandu+Nepal';
+const LOCATION_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Arthabrikshya+Management+Nepal+Pvt.+Ltd.,Kathmandu';
+const LOCATION_EMBED_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7065.49322844453!2d85.29933939757309!3d27.694225321449295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb192ed11e2ea3%3A0x8a81678f89c9e148!2sArthabrikshya%20Management%20Nepal%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1795933701302!5m2!1sen!2snp';
 
 export default function AboutUsPage({ setCurrentPage }) {
   return (
@@ -89,35 +90,48 @@ export default function AboutUsPage({ setCurrentPage }) {
                 </p>
               </div>
 
-              {/* Locate Us Banner */}
-              <div className="mt-space-md p-space-md rounded-2xl glass-panel flex items-center justify-between gap-space-md flex-wrap sm:flex-nowrap">
-                <a
-                  href={LOCATION_MAP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-space-sm group/loc"
-                  title="Open location in Google Maps"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-secondary-container/20 text-secondary flex items-center justify-center shrink-0 group-hover/loc:bg-secondary-container group-hover/loc:text-on-primary transition-colors">
-                    <span className="material-symbols-outlined text-[28px]">location_on</span>
-                  </div>
-                  <div>
-                    <h3 className="font-title-md text-primary font-bold group-hover/loc:text-secondary transition-colors flex items-center gap-1.5">
-                      <span>Office Headquarters</span>
-                      <span className="material-symbols-outlined text-[16px] text-outline">open_in_new</span>
-                    </h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Kathmandu, Bagmati Province, Nepal</p>
-                  </div>
-                </a>
-                <a
-                  href={LOCATION_MAP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-space-xs px-space-lg py-2.5 rounded-xl bg-secondary-container text-on-primary font-title-md text-body-md btn-3d-primary hover:bg-secondary shrink-0 cursor-pointer"
-                >
-                  <span>Locate Us on Maps</span>
-                  <span className="material-symbols-outlined text-[18px]">open_in_new</span>
-                </a>
+              {/* Locate Us Banner & Embedded Map */}
+              <div className="mt-space-md p-space-md rounded-2xl glass-panel flex flex-col gap-space-md">
+                <div className="flex items-center justify-between gap-space-md flex-wrap sm:flex-nowrap">
+                  <a
+                    href={LOCATION_MAP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-space-sm group/loc"
+                    title="Open location in Google Maps"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-secondary-container/20 text-secondary flex items-center justify-center shrink-0 group-hover/loc:bg-secondary-container group-hover/loc:text-on-primary transition-colors">
+                      <span className="material-symbols-outlined text-[28px]">location_on</span>
+                    </div>
+                    <div>
+                      <h3 className="font-title-md text-primary font-bold group-hover/loc:text-secondary transition-colors flex items-center gap-1.5">
+                        <span>Office Headquarters</span>
+                        <span className="material-symbols-outlined text-[16px] text-outline">open_in_new</span>
+                      </h3>
+                      <p className="font-body-sm text-body-sm text-on-surface-variant">Kathmandu, Bagmati Province, Nepal</p>
+                    </div>
+                  </a>
+                  <a
+                    href={LOCATION_MAP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-space-xs px-space-lg py-2.5 rounded-xl bg-secondary-container text-on-primary font-title-md text-body-md btn-3d-primary hover:bg-secondary shrink-0 cursor-pointer"
+                  >
+                    <span>Locate Us on Maps</span>
+                    <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
+                </div>
+
+                <div className="w-full overflow-hidden rounded-xl border border-primary/10 bg-white/60">
+                  <iframe
+                    src={LOCATION_EMBED_URL}
+                    title="Prashidhda & Associates Office Location"
+                    className="w-full h-[260px] sm:h-[300px] border-0 block"
+                    allowFullScreen=""
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                </div>
               </div>
             </div>
 

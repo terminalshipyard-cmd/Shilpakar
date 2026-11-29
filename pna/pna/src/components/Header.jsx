@@ -55,11 +55,10 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
         >
           <a
             aria-current={currentPage === 'home' ? 'page' : undefined}
-            className={`px-4 py-1.5 rounded-lg font-title-md text-sm transition-[background-color,color,box-shadow] ${
-              currentPage === 'home'
+            className={`px-4 py-1.5 rounded-lg font-title-md text-sm transition-[background-color,color,box-shadow] ${currentPage === 'home'
                 ? 'bg-white/95 text-primary font-semibold shadow-[0_2px_8px_-2px_rgba(0,37,76,0.14),inset_0_1px_0_#ffffff]'
                 : 'text-on-surface-variant hover:text-primary hover:bg-white/50'
-            }`}
+              }`}
             href="#"
             onClick={(e) => handleNavClick(e, 'home')}
           >
@@ -70,11 +69,10 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
           <div className="relative group">
             <a
               aria-current={isServicesActive ? 'page' : undefined}
-              className={`inline-flex items-center gap-1 px-4 py-1.5 rounded-lg font-title-md text-sm transition-[background-color,color,box-shadow] cursor-pointer ${
-                isServicesActive
+              className={`inline-flex items-center gap-1 px-4 py-1.5 rounded-lg font-title-md text-sm transition-[background-color,color,box-shadow] cursor-pointer ${isServicesActive
                   ? 'bg-white/95 text-primary font-semibold shadow-[0_2px_8px_-2px_rgba(0,37,76,0.14),inset_0_1px_0_#ffffff]'
                   : 'text-on-surface-variant hover:text-primary hover:bg-white/50'
-              }`}
+                }`}
               href="#"
               onClick={(e) => handleNavClick(e, 'services')}
             >
@@ -108,11 +106,10 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                         key={s.id}
                         href="#"
                         onClick={(e) => handleServiceSelect(e, s.id)}
-                        className={`px-3 py-2 text-sm rounded-xl flex items-center gap-2.5 transition-[background-color,color,transform] ${
-                          isActive
+                        className={`px-3 py-2 text-sm rounded-xl flex items-center gap-2.5 transition-[background-color,color,transform] ${isActive
                             ? 'bg-white/95 text-primary font-semibold shadow-sm border border-primary/10'
                             : 'text-on-surface-variant hover:bg-white/75 hover:text-primary hover:translate-x-0.5'
-                        }`}
+                          }`}
                       >
                         <span className="w-7 h-7 rounded-lg bg-primary/[0.06] flex items-center justify-center shrink-0">
                           <span className="material-symbols-outlined text-[16px] text-secondary">
@@ -128,22 +125,14 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
             </div>
           </div>
 
-          <a
-            className="px-4 py-1.5 rounded-lg font-title-md text-sm text-on-surface-variant hover:text-primary hover:bg-white/50 transition-[background-color,color]"
-            href="#"
-          >
-            Insights
-          </a>
-
           {/* About Us Dropdown */}
           <div className="relative group">
             <a
               aria-current={isAboutActive ? 'page' : undefined}
-              className={`inline-flex items-center gap-1 px-4 py-1.5 rounded-lg font-title-md text-sm transition-[background-color,color,box-shadow] cursor-pointer ${
-                isAboutActive
+              className={`inline-flex items-center gap-1 px-4 py-1.5 rounded-lg font-title-md text-sm transition-[background-color,color,box-shadow] cursor-pointer ${isAboutActive
                   ? 'bg-white/95 text-primary font-semibold shadow-[0_2px_8px_-2px_rgba(0,37,76,0.14),inset_0_1px_0_#ffffff]'
                   : 'text-on-surface-variant hover:text-primary hover:bg-white/50'
-              }`}
+                }`}
               href="#"
               onClick={(e) => handleNavClick(e, 'about')}
             >
@@ -166,11 +155,10 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                         if (item === 'Firm Profile') handleNavClick(e, 'about');
                         else if (item === 'Our Team') handleNavClick(e, 'team');
                       }}
-                      className={`px-3 py-2 font-body-sm text-sm rounded-xl transition-[background-color,color] ${
-                        isItemActive
+                      className={`px-3 py-2 font-body-sm text-sm rounded-xl transition-[background-color,color] ${isItemActive
                           ? 'bg-white/95 text-primary font-semibold shadow-sm'
                           : 'text-on-surface-variant hover:bg-white/75 hover:text-primary'
-                      }`}
+                        }`}
                     >
                       {item}
                     </a>
@@ -211,9 +199,8 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
         <div className="pointer-events-auto lg:hidden max-w-[1380px] mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-2xl border border-primary/10 px-4 py-3.5 flex flex-col gap-1 max-h-[80vh] overflow-y-auto shadow-[0_24px_48px_-12px_rgba(0,37,76,0.24)]">
           <a
             href="#"
-            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${
-              currentPage === 'home' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
-            }`}
+            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'home' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
+              }`}
             onClick={(e) => handleNavClick(e, 'home')}
           >
             Home
@@ -249,11 +236,10 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                       key={s.id}
                       href="#"
                       onClick={(e) => handleServiceSelect(e, s.id)}
-                      className={`px-3 py-2 text-sm leading-snug rounded-lg flex items-center gap-2.5 transition-colors ${
-                        isActive
+                      className={`px-3 py-2 text-sm leading-snug rounded-lg flex items-center gap-2.5 transition-colors ${isActive
                           ? 'bg-white text-primary font-semibold shadow-sm'
                           : 'text-primary/90 font-medium hover:bg-white/80 hover:text-primary'
-                      }`}
+                        }`}
                     >
                       <span className="w-7 h-7 rounded-lg bg-white border border-primary/10 flex items-center justify-center shrink-0">
                         <span className="material-symbols-outlined text-[16px] text-secondary">{s.icon}</span>
@@ -268,9 +254,8 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
 
           <a
             href="#"
-            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${
-              currentPage === 'about' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
-            }`}
+            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'about' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
+              }`}
             onClick={(e) => handleNavClick(e, 'about')}
           >
             About Us (Firm Profile)
@@ -278,9 +263,8 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
 
           <a
             href="#"
-            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${
-              currentPage === 'team' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
-            }`}
+            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'team' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
+              }`}
             onClick={(e) => handleNavClick(e, 'team')}
           >
             Our Team
@@ -288,9 +272,8 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
 
           <a
             href="#"
-            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${
-              currentPage === 'contact' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
-            }`}
+            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'contact' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
+              }`}
             onClick={(e) => handleNavClick(e, 'contact')}
           >
             Contact Us
