@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import logo from './assets/logo.png';
+import ThreeTransitionVeil from './components/ThreeTransitionVeil';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import LatestNews from './components/LatestNews';
@@ -110,6 +111,20 @@ export default function App() {
     }
     return 'visible';
   });
+  const [routeTransitionId, setRouteTransitionId] = useState(0);
+
+  const triggerRouteTransition = useCallback(() => {
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    setRouteTransitionId((id) => id + 1);
+  }, []);
+
+  useEffect(() => {
+    if (!routeTransitionId) return undefined;
+    const timer = setTimeout(() => setRouteTransitionId(0), 800);
+    return () => clearTimeout(timer);
+  }, [routeTransitionId]);
 
   useEffect(() => {
     if (introPhase === 'done') return undefined;
@@ -151,12 +166,13 @@ export default function App() {
       setCurrentPageState(nextPage);
       setSelectedServiceIdState(nextServiceId);
       saveSession(nextPage, nextServiceId);
+      triggerRouteTransition();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [saveSession]);
+  }, [saveSession, triggerRouteTransition]);
 
   const setCurrentPage = useCallback(
     (nextPage) => {
@@ -175,8 +191,9 @@ export default function App() {
       pageRef.current = nextPage;
       setCurrentPageState(nextPage);
       saveSession(nextPage, nextServiceId);
+      triggerRouteTransition();
     },
-    [saveSession]
+    [saveSession, triggerRouteTransition]
   );
 
   const handleSelectService = useCallback(
@@ -191,14 +208,15 @@ export default function App() {
         const nextPath = buildPath('service-detail', nextServiceId);
         window.history.pushState({ page: 'service-detail', serviceId: nextServiceId }, '', nextPath);
         saveSession('service-detail', nextServiceId);
+        triggerRouteTransition();
       }
     },
-    [saveSession]
+    [saveSession, triggerRouteTransition]
   );
 
   return (
     <div className="ca-ledger-bg font-body-md text-body-md text-on-surface antialiased min-h-screen">
-      {/* Opening Site Transition Veil */}
+      {/* Opening Site Transition Veil with Three.js 3D Prism & Orbital Rings */}
       {introPhase !== 'done' && (
         <div
           aria-hidden="true"
@@ -206,7 +224,8 @@ export default function App() {
             introPhase === 'fading' ? 'opacity-0 scale-[1.03]' : 'opacity-100 scale-100'
           }`}
         >
-          <div className="intro-logo-in glass-panel-strong rounded-3xl px-10 py-8 flex flex-col items-center gap-3.5 text-center shadow-[0_28px_60px_-16px_rgba(0,37,76,0.2)]">
+          <ThreeTransitionVeil fading={introPhase === 'fading'} />
+          <div className="relative z-10 intro-logo-in glass-panel-strong rounded-3xl px-10 py-8 flex flex-col items-center gap-3.5 text-center shadow-[0_28px_60px_-16px_rgba(0,37,76,0.2)]">
             <img
               src={logo}
               alt="Prashidhda & Associates Chartered Accountants Logo"
@@ -220,6 +239,18 @@ export default function App() {
         </div>
       )}
 
+      {/* 3D Ledger Double-Rule Folio Sweep on Page Transition */}
+      {introPhase === 'done' && routeTransitionId > 0 && (
+        <div
+          key={`route-folio-${routeTransitionId}`}
+          aria-hidden="true"
+          className="fixed top-0 left-0 right-0 z-[60] pointer-events-none flex flex-col gap-[3px]"
+        >
+          <div className="ledger-rule-sweep h-[3px] w-full bg-gradient-to-r from-primary via-secondary-container to-primary shadow-[0_2px_12px_rgba(253,147,63,0.45)]" />
+          <div className="ledger-rule-sweep h-[1px] w-full bg-primary/50" />
+        </div>
+      )}
+
       {/* Fixed navigation header */}
       <Header 
         currentPage={currentPage} 
@@ -229,7 +260,7 @@ export default function App() {
       />
 
       {/* Main content — pt-24 offsets the floating glass header height */}
-      <main className="w-full pt-24 min-h-[calc(100vh-20rem)]">
+      <main className="w-full pt-24 min-h-[calc(100vh-20rem)] perspective-stage">
         <div
           key={`${currentPage}-${currentPage === 'service-detail' ? selectedServiceId : ''}`}
           className="page-enter flex flex-col w-full"

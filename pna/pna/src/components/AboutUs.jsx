@@ -1,4 +1,5 @@
 import RevealOnScroll from './RevealOnScroll';
+import ThreeButton from './ThreeButton';
 
 export default function AboutUs({ setCurrentPage }) {
   return (
@@ -24,7 +25,8 @@ export default function AboutUs({ setCurrentPage }) {
           </div>
 
           <div className="pt-space-xs">
-            <a
+            <ThreeButton
+              variant="primary"
               className="inline-flex items-center gap-space-xs px-space-lg py-3 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary cursor-pointer"
               href="/about"
               onClick={(e) => {
@@ -36,7 +38,7 @@ export default function AboutUs({ setCurrentPage }) {
             >
               <span>Explore Firm Profile</span>
               <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
-            </a>
+            </ThreeButton>
           </div>
           </div>
         </RevealOnScroll>

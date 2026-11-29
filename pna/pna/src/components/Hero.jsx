@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ThreeButton from './ThreeButton';
 
 const stats = [
   {
@@ -79,7 +80,8 @@ export default function Hero({ setCurrentPage }) {
 
             {/* CTA Buttons */}
             <div className="hero-stagger-4 flex flex-wrap items-center gap-space-md pt-space-xs">
-              <a
+              <ThreeButton
+                variant="primary"
                 className="inline-flex items-center gap-space-xs px-space-lg py-3.5 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary group cursor-pointer"
                 href="/contact"
                 onClick={(e) => {
@@ -93,8 +95,9 @@ export default function Hero({ setCurrentPage }) {
                 <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">
                   arrow_forward
                 </span>
-              </a>
-              <a
+              </ThreeButton>
+              <ThreeButton
+                variant="glass"
                 className="inline-flex items-center gap-space-xs px-space-lg py-3.5 rounded-xl btn-3d-glass text-primary font-title-md text-title-md cursor-pointer"
                 href="/services"
                 onClick={(e) => {
@@ -106,7 +109,7 @@ export default function Hero({ setCurrentPage }) {
               >
                 <span>View Services</span>
                 <span className="material-symbols-outlined text-[20px]">expand_more</span>
-              </a>
+              </ThreeButton>
             </div>
 
             {/* Client Proof */}

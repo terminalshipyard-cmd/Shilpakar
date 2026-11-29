@@ -1,4 +1,5 @@
 import RevealOnScroll from './RevealOnScroll';
+import ThreeButton from './ThreeButton';
 
 export default function CTABanner({ setCurrentPage }) {
   return (
@@ -24,7 +25,8 @@ export default function CTABanner({ setCurrentPage }) {
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row items-center gap-space-md">
-              <a
+              <ThreeButton
+                variant="primary"
                 className="inline-flex items-center gap-space-xs px-space-xl py-4 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary cursor-pointer"
                 href="/contact"
                 onClick={(e) => {
@@ -36,7 +38,7 @@ export default function CTABanner({ setCurrentPage }) {
               >
                 <span>Schedule a Consultation</span>
                 <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
-              </a>
+              </ThreeButton>
               <a
                 href="tel:+977015354068"
                 aria-label="Call Prashidhda and Associates directly at +977-01-5354068"
