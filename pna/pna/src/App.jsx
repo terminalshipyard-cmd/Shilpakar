@@ -5,6 +5,7 @@ import LatestNews from './components/LatestNews';
 import AboutUs from './components/AboutUs';
 import AboutUsPage from './components/AboutUsPage';
 import OurTeamPage from './components/OurTeamPage';
+import CareersPage from './components/CareersPage';
 import Services from './components/Services';
 import ServiceDetailPage from './components/ServiceDetailPage';
 import CTABanner from './components/CTABanner';
@@ -70,7 +71,11 @@ export default function App() {
           )}
 
           {currentPage === 'team' && (
-            <OurTeamPage />
+            <OurTeamPage setCurrentPage={setCurrentPage} />
+          )}
+
+          {currentPage === 'careers' && (
+            <CareersPage setCurrentPage={setCurrentPage} />
           )}
 
           {currentPage === 'contact' && (

@@ -79,7 +79,7 @@ const teamMembers = [
   },
 ];
 
-export default function OurTeamPage() {
+export default function OurTeamPage({ setCurrentPage }) {
   return (
     <div className="w-full">
       {/* ── Hero Section ── */}
@@ -250,7 +250,14 @@ export default function OurTeamPage() {
             We are always looking for exceptional talent in audit, tax, and advisory. If you share our commitment to excellence, explore our career opportunities.
           </p>
           <a
-            href="#"
+            href="#open-positions"
+            onClick={(e) => {
+              e.preventDefault();
+              if (setCurrentPage) {
+                setCurrentPage('careers');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
             className="inline-flex items-center gap-space-xs px-space-xl py-4 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary cursor-pointer"
           >
             <span>View Open Positions</span>

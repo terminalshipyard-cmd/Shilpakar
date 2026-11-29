@@ -5,6 +5,7 @@ import { servicesData } from '../data/servicesData';
 const aboutDropdown = [
   'Firm Profile',
   'Our Team',
+  'Open Positions',
 ];
 
 export default function Header({ currentPage = 'home', setCurrentPage, onSelectService, selectedServiceId }) {
@@ -27,7 +28,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
   };
 
   const isServicesActive = currentPage === 'services' || currentPage === 'service-detail';
-  const isAboutActive = currentPage === 'about' || currentPage === 'team';
+  const isAboutActive = currentPage === 'about' || currentPage === 'team' || currentPage === 'careers';
 
   return (
     <header className="fixed top-0 left-0 right-0 w-full z-50 px-3 sm:px-6 pt-2.5 pointer-events-none">
@@ -146,7 +147,8 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                 {aboutDropdown.map((item) => {
                   const isItemActive =
                     (item === 'Firm Profile' && currentPage === 'about') ||
-                    (item === 'Our Team' && currentPage === 'team');
+                    (item === 'Our Team' && currentPage === 'team') ||
+                    (item === 'Open Positions' && currentPage === 'careers');
                   return (
                     <a
                       key={item}
@@ -154,6 +156,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                       onClick={(e) => {
                         if (item === 'Firm Profile') handleNavClick(e, 'about');
                         else if (item === 'Our Team') handleNavClick(e, 'team');
+                        else if (item === 'Open Positions') handleNavClick(e, 'careers');
                       }}
                       className={`px-3 py-2 font-body-sm text-sm rounded-xl transition-[background-color,color] ${isItemActive
                           ? 'bg-white/95 text-primary font-semibold shadow-sm'
@@ -268,6 +271,15 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
             onClick={(e) => handleNavClick(e, 'team')}
           >
             Our Team
+          </a>
+
+          <a
+            href="#"
+            className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'careers' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
+              }`}
+            onClick={(e) => handleNavClick(e, 'careers')}
+          >
+            Open Positions
           </a>
 
           <a

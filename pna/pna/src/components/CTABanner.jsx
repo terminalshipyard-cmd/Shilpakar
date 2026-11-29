@@ -15,7 +15,7 @@ export default function CTABanner({ setCurrentPage }) {
 
           {/* Subtext */}
           <p className="font-body-lg text-body-lg text-on-primary-container max-w-2xl mb-space-lg">
-            Book a complimentary 30-minute confidential consultation with a Senior Partner to discuss
+            Book a complimentary confidential consultation with a Senior Partner to discuss
             your corporate audit, tax compliance, or strategic advisory requirements.
           </p>
 

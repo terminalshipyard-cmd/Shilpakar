@@ -3,6 +3,7 @@ import { servicesData } from '../data/servicesData';
 const quickLinks = [
   { label: 'About Us', page: 'about' },
   { label: 'Our Team', page: 'team' },
+  { label: 'Open Positions', page: 'careers' },
   { label: 'Services', page: 'services' },
   { label: 'Contact Us', page: 'contact' },
 ];
