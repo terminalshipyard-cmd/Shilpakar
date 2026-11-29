@@ -128,7 +128,12 @@ export default function Footer({ setCurrentPage, onSelectService }) {
                 <span className="material-symbols-outlined text-[20px] text-secondary-container shrink-0 mt-0.5">
                   mail
                 </span>
-                <span>consult@prashidhda.com</span>
+                <a
+                  href="mailto:infocapna@gmail.com"
+                  className="hover:text-on-primary transition-colors"
+                >
+                  infocapna@gmail.com
+                </a>
               </div>
               <div className="flex items-start gap-space-xs">
                 <span className="material-symbols-outlined text-[20px] text-secondary-container shrink-0 mt-0.5">

@@ -30,31 +30,70 @@ export default function ContactUs() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e) {
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `Website Inquiry (${formData.service || 'General'}) — ${formData.name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nCompany: ${formData.company || 'Not specified'}\nEmail: ${formData.email}\nService: ${formData.service}\n\nMessage:\n${formData.message}`
+    );
+    return `mailto:infocapna@gmail.com?subject=${subject}&body=${body}`;
+  };
+
+  async function handleSubmit(e) {
     e.preventDefault();
     setIsSubmitting(true);
     setError('');
 
-    // REPLACE THESE WITH YOUR ACTUAL KEYS FROM EMAILJS
+    // Optional: if you configure EmailJS keys, EmailJS will be used automatically.
     const SERVICE_ID = 'YOUR_SERVICE_ID';
     const TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
     const PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+    const hasEmailJsKeys =
+      SERVICE_ID !== 'YOUR_SERVICE_ID' &&
+      TEMPLATE_ID !== 'YOUR_TEMPLATE_ID' &&
+      PUBLIC_KEY !== 'YOUR_PUBLIC_KEY';
 
-    emailjs
-      .sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, {
-        publicKey: PUBLIC_KEY,
-      })
-      .then(
-        () => {
-          setSubmitted(true);
-          setIsSubmitting(false);
-        },
-        (error) => {
-          console.error('FAILED...', error.text);
-          setError('Failed to send message. Please try again later.');
-          setIsSubmitting(false);
+    try {
+      if (hasEmailJsKeys) {
+        await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, {
+          publicKey: PUBLIC_KEY,
+        });
+      } else {
+        const res = await fetch('https://formsubmit.co/ajax/infocapna@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            company: formData.company || 'Not specified',
+            email: formData.email,
+            service: formData.service,
+            message: formData.message,
+            _replyto: formData.email,
+            _subject: `Website Inquiry (${formData.service}) — ${formData.name}`,
+            _template: 'table',
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === 'false' || data.success === false) {
+          throw new Error(data.message || 'Automatic delivery unavailable');
         }
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error('FAILED...', err);
+      const reason = err?.message ? ` (${err.message})` : '';
+      setError(
+        `Could not send automatically${reason}. Click below to send directly to infocapna@gmail.com with your message pre-filled.`
       );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function handleReset() {
@@ -92,7 +131,12 @@ export default function ContactUs() {
                 </div>
                 <div>
                   <div className="font-label-md text-label-md text-on-surface-variant">Email</div>
-                  <span className="font-title-md text-title-md text-primary font-semibold">info@prashidhda.com</span>
+                  <a
+                    href="mailto:infocapna@gmail.com"
+                    className="font-title-md text-title-md text-primary font-semibold hover:text-secondary hover:underline transition-colors"
+                  >
+                    infocapna@gmail.com
+                  </a>
                 </div>
               </div>
 
@@ -152,6 +196,7 @@ export default function ContactUs() {
             ) : (
               /* Form */
               <form ref={formRef} className="flex flex-col gap-space-md" onSubmit={handleSubmit}>
+                <input type="hidden" name="to_email" value="infocapna@gmail.com" />
                 <h3 className="font-headline-sm text-headline-sm text-primary font-semibold">
                   Send Us a Message
                 </h3>
@@ -243,10 +288,17 @@ export default function ContactUs() {
                   />
                 </div>
 
-                {/* Error Message */}
+                {/* Error Message + Direct Email Fallback */}
                 {error && (
-                  <div className="p-3 rounded-lg bg-error/10 text-error font-body-sm text-sm border border-error/20">
-                    {error}
+                  <div className="p-3.5 rounded-xl bg-error/10 text-error font-body-sm text-sm border border-error/20 flex flex-col gap-2.5">
+                    <span>{error}</span>
+                    <a
+                      href={buildMailtoHref()}
+                      className="self-start inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-on-primary font-title-md text-xs font-semibold hover:bg-primary-container transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">mail</span>
+                      <span>Send via Email App (infocapna@gmail.com)</span>
+                    </a>
                   </div>
                 )}
 
