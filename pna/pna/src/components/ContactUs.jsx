@@ -146,7 +146,7 @@ export default function ContactUs() {
                 </div>
                 <div>
                   <div className="font-label-md text-label-md text-on-surface-variant">Phone</div>
-                  <span className="font-title-md text-title-md text-primary font-semibold">+977-01-XXXXXXX</span>
+                  <span className="font-title-md text-title-md text-primary font-semibold">+977-01-5354068</span>
                 </div>
               </div>
 

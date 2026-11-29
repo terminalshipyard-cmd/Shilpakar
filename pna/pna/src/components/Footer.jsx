@@ -120,6 +120,7 @@ export default function Footer({ setCurrentPage, onSelectService }) {
                 </span>
                 <div>
                   <span></span>
+                  +977-01-5354068
                   <br />
                   <span></span>
                 </div>
@@ -137,16 +138,10 @@ export default function Footer({ setCurrentPage, onSelectService }) {
               </div>
               <div className="flex items-start gap-space-xs">
                 <span className="material-symbols-outlined text-[20px] text-secondary-container shrink-0 mt-0.5">
-                  location_on
-                </span>
-                <span></span>
-              </div>
-              <div className="flex items-start gap-space-xs">
-                <span className="material-symbols-outlined text-[20px] text-secondary-container shrink-0 mt-0.5">
                   schedule
                 </span>
                 <div>
-                  <span>Mon – Fri: 9:00 AM – 6:30 PM</span>
+                  <span>Sun – Fri: 9:00 AM – 6:30 PM</span>
                   <br />
                   <span>Sat: By Appointment</span>
                 </div>
