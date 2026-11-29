@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://capna.com.np/sitemap.xml

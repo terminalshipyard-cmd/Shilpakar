@@ -54,7 +54,7 @@ export default function Hero({ setCurrentPage }) {
           <div className="lg:col-span-6 flex flex-col gap-space-md z-10">
 
             {/* Glass Trust Pill */}
-            <div className="inline-flex items-center gap-space-sm self-start px-space-md py-1.5 rounded-full glass-panel text-primary">
+            <div className="hero-stagger-1 inline-flex items-center gap-space-sm self-start px-space-md py-1.5 rounded-full glass-panel text-primary">
               <span className="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
               <span className="font-label-md text-label-md font-medium text-primary">
                 Chartered Accountancy firm — Nepal CA Act, 1997
@@ -62,7 +62,8 @@ export default function Hero({ setCurrentPage }) {
             </div>
 
             {/* Headline */}
-            <h1 className="font-display-lg text-display-lg text-primary tracking-tight leading-[1.08] break-words">
+            <h1 className="hero-stagger-2 font-display-lg text-display-lg text-primary tracking-tight leading-[1.08] break-words">
+              <span className="sr-only">Prashidhda &amp; Associates — Chartered Accountants: </span>
               Trustworthy.<br />
               Experienced.<br />
               <span className="text-primary-container relative inline-block">
@@ -72,12 +73,12 @@ export default function Hero({ setCurrentPage }) {
             </h1>
 
             {/* Paragraph */}
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+            <p className="hero-stagger-3 font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
               Committed to providing consistent, customized, and qualitative assurance and advisory services. We merge rigorous ethical standards with modern technological efficiency to empower enterprises across Nepal.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
+            <div className="hero-stagger-4 flex flex-wrap items-center gap-space-md pt-space-xs">
               <a
                 className="inline-flex items-center gap-space-xs px-space-lg py-3.5 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary group cursor-pointer"
                 href="#"
@@ -113,7 +114,7 @@ export default function Hero({ setCurrentPage }) {
 
           {/* ── Right Column — Interactive 3D Glass Audit & Ledger Model ── */}
           <div
-            className="lg:col-span-6 relative mt-space-lg lg:mt-0 perspective-stage"
+            className="hero-stagger-3 lg:col-span-6 relative mt-space-lg lg:mt-0 perspective-stage"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >

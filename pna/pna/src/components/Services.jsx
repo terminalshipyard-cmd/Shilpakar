@@ -3,7 +3,7 @@ import { servicesData } from '../data/servicesData';
 
 function ServiceCard({ service, onExplore }) {
   return (
-    <div 
+    <div
       onClick={() => onExplore(service.id)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -66,9 +66,9 @@ export default function Services({ setCurrentPage, onSelectService }) {
         {/* 9 Service Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
           {servicesData.map((service) => (
-            <ServiceCard 
-              key={service.id} 
-              service={service} 
+            <ServiceCard
+              key={service.id}
+              service={service}
               onExplore={handleExplore}
             />
           ))}
@@ -90,7 +90,7 @@ export default function Services({ setCurrentPage, onSelectService }) {
               }
             }}
           >
-            <span>Speak With Our Partners</span>
+            <span>Speak With Our Team</span>
             <span className="material-symbols-outlined text-[20px]">
               arrow_forward
             </span>

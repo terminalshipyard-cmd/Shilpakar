@@ -1,4 +1,16 @@
 
+const sharedTargetIndustries = [
+  'Development Organizations',
+  'Banks & Financial Institutions (BFIs)',
+  'Manufacturing & Retail Industries',
+  'Information Technology Companies',
+  'Hydropower & Energy Sector',
+  'Hospitality & Tourism Enterprises',
+  'Governmental & Autonomous Bodies',
+  'Service Industry & Educational Institutions',
+  'Capital Market Operators & Investment Firms',
+];
+
 export const servicesData = [
   {
     id: 'statutory-internal-audit',
@@ -9,7 +21,7 @@ export const servicesData = [
     icon: 'balance',
     bannerBg: 'from-primary to-primary-container',
     overview:
-      'At Prashidhda & Associates, our Statutory and Internal Audit practice delivers independent, objective assurance tailored to your organizational scale and regulatory environment. Operating strictly within the framework of the Nepal Chartered Accountants Act, Companies Act, and Nepal Standards on Auditing (NSA) compliant with NFRS, we examine the truth and fairness of financial statements while providing leadership with actionable insights into operational vulnerabilities and governance efficacy.',
+      "At Prashidhda & Associates, our Statutory and Internal Audit practice delivers independent, objective assurance tailored to your organizational scale and regulatory environment. Operating strictly within the framework of the Nepal Chartered Accountants Act, Companies Act, and Nepal Standards on Auditing (NSA) compliant with Nepal's Accounting Standards, we examine the truth and fairness of financial statements while providing leadership with actionable insights into operational vulnerabilities and governance efficacy.",
     deliverables: [
       {
         title: 'Statutory Financial Audits',
@@ -34,18 +46,7 @@ export const servicesData = [
       'Substantive Testing, Verification & Analytical Procedures',
       'Management Representation & Constructive Audit Report Presentation',
     ],
-    targetIndustries: [
-      'Development Organizations & Non-Governmental Organizations (NGOs)',
-      'Banks & Financial Institutions (BFIs)',
-      'Manufacturing & Retail Industries',
-      'Information Technology Companies',
-      'Hydropower & Energy Sector',
-      'Hospitality & Tourism Enterprises',
-      'Governmental & Autonomous Bodies',
-      'Service Industry & Educational Institutions',
-      'Capital Market Operators & Investment Firms',
-
-    ],
+    targetIndustries: sharedTargetIndustries,
   },
   {
     id: 'investigation-due-diligence',
@@ -81,13 +82,7 @@ export const servicesData = [
       'Forensic Interviewing & Corroborative Cross-Verification',
       'Actionable Due Diligence Dossier with Red Flag Matrix',
     ],
-    targetIndustries: [
-      'Private Equity & Venture Capital Funds',
-      'Corporate Acquirers & Strategic Investors',
-      'Banking & Microfinance Institutions',
-      'Joint Venture Enterprises',
-      'Commercial Enterprises undergoing Restructuring',
-    ],
+    targetIndustries: sharedTargetIndustries,
   },
   {
     id: 'management-financial-advisory-erp',
@@ -123,13 +118,7 @@ export const servicesData = [
       'Phased Implementation Supervision & Controls Embedding',
       'Post-Go-Live Support, Team Training & Optimization Audits',
     ],
-    targetIndustries: [
-      'Supply Chain & Distribution Giants',
-      'Fast-Growing Tech & Fintech Startups',
-      'Large Scale Manufacturing Units',
-      'Hospitality Chains & Healthcare Institutions',
-      'Educational Institutions & Multi-Branch Networks',
-    ],
+    targetIndustries: sharedTargetIndustries,
   },
   {
     id: 'business-planning-restructuring-it-audit',
@@ -165,12 +154,7 @@ export const servicesData = [
       'Vulnerability & Controls Assessment Across IT Infrastructure',
       'Execution Roadmap, Governance Blueprint & Monitoring Matrix',
     ],
-    targetIndustries: [
-      'Payment System Operators (PSOs) & Fintechs',
-      'Commercial Conglomerates & Diversified Groups',
-      'Infrastructure & Construction Firms',
-      'Public Sector Entities & Commercial Undertakings',
-    ],
+    targetIndustries: sharedTargetIndustries,
   },
   {
     id: 'valuation-investor-liaison',
@@ -206,12 +190,7 @@ export const servicesData = [
       'Financial Projection Stress-Testing & Sensitivity Matrix',
       'Delivery of Comprehensive Independent Valuation Report',
     ],
-    targetIndustries: [
-      'Tech Startups Seeking Seed, Series A & B Funding',
-      'Hydropower & Infrastructure Developers',
-      'Joint Ventures with Foreign Direct Investment (FDI)',
-      'Family Businesses Undergoing Shareholder Restructuring',
-    ],
+    targetIndustries: sharedTargetIndustries,
   },
   {
     id: 'tax-planning',
@@ -247,13 +226,7 @@ export const servicesData = [
       'Filing Scrutiny & Documentation Archiving for Audit Proofing',
       'Direct Representation Before Tax Authorities & Dispute Mitigation',
     ],
-    targetIndustries: [
-      'Multinational Corporations & FDI Entities',
-      'Import, Export & Trading Houses',
-      'High-Net-Worth Individuals & Family Offices',
-      'Service & Consultancy Firms',
-      'Manufacturing & Production Plants',
-    ],
+    targetIndustries: sharedTargetIndustries,
   },
   {
     id: 'project-donor-audits',
@@ -289,12 +262,7 @@ export const servicesData = [
       'Physical Asset & Field Site Verification',
       'Compliance Reporting & Actionable Internal Control Memo',
     ],
-    targetIndustries: [
-      'International & National NGOs (INGOs / NGOs)',
-      'Bilateral & Multilateral Development Agencies',
-      'Governmental Development Project Execution Units',
-      'Public-Private Partnership (PPP) Social Initiatives',
-    ],
+    targetIndustries: sharedTargetIndustries,
   },
   {
     id: 'feasibility-review-research',
@@ -330,39 +298,38 @@ export const servicesData = [
       'Sensitivity Analysis (Revenue, Inflation, Foreign Exchange)',
       'Delivery of Comprehensive Bankable Feasibility Report',
     ],
-    targetIndustries: [
-      'Hydropower & Renewable Energy Projects',
-      'Hospitality, Luxury Resorts & Commercial Real Estate',
-      'Agro-Processing & Industrial Manufacturing',
-      'Healthcare Facilities & Medical Colleges',
-    ],
+    targetIndustries: sharedTargetIndustries,
   },
   {
-    id: 'social-audit',
-    title: 'Social Audit',
-    tagline: 'Measuring societal impact, public transparency, and institutional accountability.',
+    id: 'public-financial-management',
+    title: 'Public Financial Management (PFM)',
+    tagline: 'Helping governments and public institutions plan smarter, spend wisely, and answer confidently.',
     shortDescription:
-      'Participatory social auditing, Corporate Social Responsibility (CSR) impact evaluation, stakeholder sentiment analysis, and social governance reporting.',
-    icon: 'diversity_3',
+      'Budget planning and forecasting, mid-term expenditure planning, revenue management, fiduciary risk assessment, and capacity building for public institutions.',
+    icon: 'account_balance',
     bannerBg: 'from-[#00254c] to-[#133e6c]',
     overview:
-      'Social Audit is a vital instrument for institutions committed to public accountability, transparent governance, and measurable social impact. Our practice bridges the gap between financial accountability and societal returns, evaluating how effectively development resources, CSR funds, and public programs deliver their intended community benefits while ensuring active stakeholder participation.',
+      'Public Finance refers to the financial and administration of the Government of different nations. We make public money work harder. Our Public Financial Management (PFM) services help governments and public institutions plan smarter, spend wisely, and answer confidently to the people they serve.',
     deliverables: [
       {
-        title: 'Participatory Social Audits',
-        description: 'Facilitating public hearings, community stakeholder consultations, and grassroots evaluations of institutional programs.',
+        title: 'Budget planning and forecasting',
+        description: 'Designing realistic, multi-year revenue and expenditure forecasts aligned with public policy priorities.',
       },
       {
-        title: 'Corporate Social Responsibility (CSR) Impact Audits',
-        description: 'Auditing mandatory and voluntary corporate CSR expenditures against national guidelines and sustainable development goals (SDGs).',
+        title: 'Mid-term planning, budgeting and expenditure planning',
+        description: 'Structuring Medium-Term Expenditure Frameworks (MTEF) and disciplined resource allocation schedules.',
       },
       {
-        title: 'Public Sector Program Evaluation',
-        description: 'Assessing service delivery standards, beneficiary satisfaction, and equity in public fund deployment.',
+        title: 'Revenue management',
+        description: 'Strengthening domestic resource mobilization, tax administration workflows, and public revenue tracking.',
       },
       {
-        title: 'Social Governance & Environmental Transparency',
-        description: 'Drafting comprehensive social accountability reports that strengthen public trust and institutional credibility.',
+        title: 'Fiduciary Risk Assessment',
+        description: 'Evaluating financial controls, procurement governance, and compliance safeguards across public programs.',
+      },
+      {
+        title: 'Capacity building',
+        description: 'Training public finance officers and institutional teams in modern accounting, reporting, and accountability.',
       },
     ],
     methodology: [
@@ -371,12 +338,7 @@ export const servicesData = [
       'Triangulation of Program Output Data with Beneficiary Realities',
       'Open Public Consultation & Constructive Social Audit Documentation',
     ],
-    targetIndustries: [
-      'Development Programs & Civil Society Organizations',
-      'Public Utilities & Local Government Bodies',
-      'Commercial Entities with Significant CSR Mandates',
-      'Community Forestry & Micro-Hydro User Committees',
-    ],
+    targetIndustries: sharedTargetIndustries,
   },
 ];
 

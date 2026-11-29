@@ -42,7 +42,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
             onClick={(e) => handleNavClick(e, 'home')}
           >
             <img
-              alt="Prashidhda & Associates — Chartered Accountants"
+              alt="Prashidhda & Associates Chartered Accountants Logo"
               className="h-10 w-auto object-contain"
               src={logo}
             />

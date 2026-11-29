@@ -61,18 +61,6 @@ export default function ServiceDetailPage({ serviceId, onSelectService, setCurre
                 {service.tagline}
               </p>
             </div>
-
-            {/* Quick Action in Hero */}
-            <div className="shrink-0 flex flex-col sm:flex-row gap-space-sm">
-              <a
-                href="#consultation"
-                onClick={handleContactClick}
-                className="inline-flex items-center gap-space-xs px-space-xl py-3.5 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary cursor-pointer"
-              >
-                <span>Request Consultation</span>
-                <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
-              </a>
-            </div>
           </div>
 
         </div>

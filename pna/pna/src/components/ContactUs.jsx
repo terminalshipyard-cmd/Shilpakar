@@ -10,7 +10,7 @@ const serviceOptions = [
   'Tax Planning',
   'Project, Donor Audits',
   'Feasibility Review & Research',
-  'Social Audit',
+  'Public Financial Management',
 ];
 
 export default function ContactUs() {

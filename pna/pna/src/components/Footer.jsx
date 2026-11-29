@@ -142,7 +142,7 @@ export default function Footer({ setCurrentPage, onSelectService }) {
                   schedule
                 </span>
                 <div>
-                  <span>Sun – Fri: 9:00 AM – 6:30 PM</span>
+                  <span>Sun – Fri: 10:00 AM – 6:00 PM</span>
                   <br />
                   <span>Sat: By Appointment</span>
                 </div>

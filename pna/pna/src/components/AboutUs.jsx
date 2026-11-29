@@ -1,8 +1,11 @@
+import RevealOnScroll from './RevealOnScroll';
+
 export default function AboutUs({ setCurrentPage }) {
   return (
     <section className="w-full py-space-xl lg:py-24">
       <div className="w-full max-w-[1380px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg">
-        <div className="glass-panel-strong rounded-3xl p-8 sm:p-12 lg:p-16 flex flex-col items-center gap-space-md max-w-4xl mx-auto text-center">
+        <RevealOnScroll>
+          <div className="glass-panel-strong rounded-3xl p-8 sm:p-12 lg:p-16 flex flex-col items-center gap-space-md max-w-4xl mx-auto text-center">
           <span className="self-center px-space-md py-1 rounded-full glass-panel text-secondary font-label-md text-label-md font-medium">
             About Prashidhda &amp; Associates
           </span>
@@ -33,7 +36,8 @@ export default function AboutUs({ setCurrentPage }) {
               <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
             </a>
           </div>
-        </div>
+          </div>
+        </RevealOnScroll>
       </div>
     </section>
   );
