@@ -274,10 +274,29 @@ export default function App() {
           )}
 
           {currentPage === 'services' && (
-            <Services 
-              setCurrentPage={setCurrentPage} 
-              onSelectService={handleSelectService} 
-            />
+            <>
+              <Helmet>
+                <title>Services | Prashidhda &amp; Associates Chartered Accountants, Kathmandu</title>
+                <meta
+                  name="description"
+                  content="Explore our 9 practice areas at Prashidhda & Associates in Kathmandu: statutory and internal audit, investigation and due diligence, ERP advisory, IT audit, valuation, tax planning, NFRS, donor audits, and PFM."
+                />
+                <link rel="canonical" href="https://www.capna.com.np/services" />
+                <meta
+                  property="og:title"
+                  content="Services | Prashidhda & Associates Chartered Accountants, Kathmandu"
+                />
+                <meta
+                  property="og:description"
+                  content="Explore our 9 practice areas at Prashidhda & Associates in Kathmandu: statutory and internal audit, investigation and due diligence, ERP advisory, IT audit, valuation, tax planning, NFRS, donor audits, and PFM."
+                />
+                <meta property="og:url" content="https://www.capna.com.np/services" />
+              </Helmet>
+              <Services 
+                setCurrentPage={setCurrentPage} 
+                onSelectService={handleSelectService} 
+              />
+            </>
           )}
 
           {currentPage === 'service-detail' && (

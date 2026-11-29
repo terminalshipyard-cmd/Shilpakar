@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import emailjs from '@emailjs/browser';
 
 const serviceOptions = [
@@ -104,6 +105,23 @@ export default function ContactUs() {
 
   return (
     <section className="w-full py-space-xl lg:py-24" id="contact-us">
+      <Helmet>
+        <title>Contact Us | Prashidhda &amp; Associates Chartered Accountants, Kathmandu</title>
+        <meta
+          name="description"
+          content="Contact Prashidhda & Associates in Kathmandu, Nepal for audit advisory, tax consultation, and financial planning. Reach us by phone (+977-01-5354068), email (info@capna.com.np), or our online inquiry form."
+        />
+        <link rel="canonical" href="https://www.capna.com.np/contact" />
+        <meta
+          property="og:title"
+          content="Contact Us | Prashidhda & Associates Chartered Accountants, Kathmandu"
+        />
+        <meta
+          property="og:description"
+          content="Contact Prashidhda & Associates in Kathmandu, Nepal for audit advisory, tax consultation, and financial planning. Reach us by phone (+977-01-5354068), email (info@capna.com.np), or our online inquiry form."
+        />
+        <meta property="og:url" content="https://www.capna.com.np/contact" />
+      </Helmet>
       <div className="w-full max-w-[1380px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
 
