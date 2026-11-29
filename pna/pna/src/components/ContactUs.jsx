@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import emailjs from '@emailjs/browser';
+import SocialLinks from './SocialLinks';
 
 const serviceOptions = [
   'Statutory/Internal Audit',
@@ -185,6 +186,13 @@ export default function ContactUs() {
                     <span className="material-symbols-outlined text-[16px] text-outline">open_in_new</span>
                   </a>
                 </div>
+              </div>
+
+              <div className="pt-space-xs">
+                <div className="font-label-md text-label-md text-on-surface-variant mb-2">
+                  Connect with us
+                </div>
+                <SocialLinks variant="light" showLabels />
               </div>
 
               {/* Embedded Google Map */}

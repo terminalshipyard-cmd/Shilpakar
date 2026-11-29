@@ -1,4 +1,5 @@
 import { servicesData } from '../data/servicesData';
+import SocialLinks from './SocialLinks';
 
 const quickLinks = [
   { label: 'About Us', page: 'about' },
@@ -53,6 +54,9 @@ export default function Footer({ setCurrentPage, onSelectService }) {
             <p className="font-body-md text-body-md text-on-primary-container max-w-sm">
               Consistent, Customized, and Qualitative Assurance &amp; Advisory Services in Nepal.
             </p>
+            <div className="pt-1">
+              <SocialLinks variant="dark" />
+            </div>
           </div>
 
           {/* Quick Links */}
