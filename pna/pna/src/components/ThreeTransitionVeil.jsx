@@ -57,8 +57,8 @@ export default function ThreeTransitionVeil({ fading = false }) {
     const group = new THREE.Group();
     scene.add(group);
 
-    // Outer orbital ring
-    const ringGeo = new THREE.TorusGeometry(2.1, 0.025, 16, 96);
+    // Outer orbital ring (compact radius so it stays framed cleanly on mobile & desktop)
+    const ringGeo = new THREE.TorusGeometry(1.5, 0.022, 16, 96);
     const ringMat = new THREE.MeshStandardMaterial({
       color: 0xfd933f,
       emissive: 0xfd933f,
@@ -73,7 +73,7 @@ export default function ThreeTransitionVeil({ fading = false }) {
     group.add(outerRing);
 
     // Secondary counter-tilted ring
-    const innerRingGeo = new THREE.TorusGeometry(1.55, 0.018, 16, 80);
+    const innerRingGeo = new THREE.TorusGeometry(1.1, 0.016, 16, 80);
     const innerRingMat = new THREE.MeshStandardMaterial({
       color: 0x00254c,
       emissive: 0x0f3b6c,
@@ -88,7 +88,7 @@ export default function ThreeTransitionVeil({ fading = false }) {
     group.add(innerRing);
 
     // Faceted 3D Wireframe Prism
-    const prismGeo = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.15, 0));
+    const prismGeo = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.82, 0));
     const prismMat = new THREE.LineBasicMaterial({
       color: 0x00254c,
       transparent: true,
@@ -119,8 +119,11 @@ export default function ThreeTransitionVeil({ fading = false }) {
     const handleResize = () => {
       const w = window.innerWidth;
       const h = Math.max(window.innerHeight, 1);
+      const aspect = w / h;
       renderer.setSize(w, h, false);
-      camera.aspect = w / h;
+      camera.aspect = aspect;
+      // Pull camera back on narrow portrait screens so the 3D rings never clip horizontally
+      camera.position.z = aspect < 1 ? Math.max(7.2, 5.2 / Math.max(aspect, 0.45)) : 6.8;
       camera.updateProjectionMatrix();
     };
     handleResize();
@@ -139,7 +142,7 @@ export default function ThreeTransitionVeil({ fading = false }) {
       prismWire.rotation.y = t * 0.45;
       prismWire.rotation.x = t * 0.25;
 
-      const targetScale = fading ? 1.45 : 1;
+      const targetScale = fading ? 1.22 : 1;
       group.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08);
 
       particleField.rotation.y = t * 0.18;

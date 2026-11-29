@@ -225,7 +225,7 @@ export default function App() {
           }`}
         >
           <ThreeTransitionVeil fading={introPhase === 'fading'} />
-          <div className="relative z-10 intro-logo-in glass-panel-strong rounded-3xl px-10 py-8 flex flex-col items-center gap-3.5 text-center shadow-[0_28px_60px_-16px_rgba(0,37,76,0.2)]">
+          <div className="relative z-10 intro-logo-in glass-panel-strong rounded-3xl mx-4 px-6 py-6 sm:px-10 sm:py-8 flex flex-col items-center gap-3.5 text-center shadow-[0_28px_60px_-16px_rgba(0,37,76,0.2)]">
             <img
               src={logo}
               alt="Prashidhda & Associates Chartered Accountants Logo"
