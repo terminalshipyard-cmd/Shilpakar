@@ -10,6 +10,7 @@ const quickLinks = [
 
 export default function Footer({ setCurrentPage, onSelectService }) {
   const handleServiceClick = (e, serviceId) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     if (onSelectService) onSelectService(serviceId);
     if (setCurrentPage) {
@@ -19,6 +20,7 @@ export default function Footer({ setCurrentPage, onSelectService }) {
   };
 
   const handleQuickLinkClick = (e, page) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     if (setCurrentPage) {
       setCurrentPage(page);
@@ -63,7 +65,7 @@ export default function Footer({ setCurrentPage, onSelectService }) {
                 <li key={label} className="list-none">
                   <a
                     className="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors cursor-pointer"
-                    href="#"
+                    href={page === 'home' ? '/' : `/${page}`}
                     onClick={(e) => handleQuickLinkClick(e, page)}
                   >
                     {label}
@@ -83,7 +85,7 @@ export default function Footer({ setCurrentPage, onSelectService }) {
                 <li key={service.id} className="list-none">
                   <a
                     className="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors cursor-pointer truncate block"
-                    href="#"
+                    href={`/services/${service.id}`}
                     onClick={(e) => handleServiceClick(e, service.id)}
                   >
                     {service.title}
@@ -93,8 +95,9 @@ export default function Footer({ setCurrentPage, onSelectService }) {
               <li className="list-none pt-1">
                 <a
                   className="font-label-md text-xs text-secondary-container hover:underline cursor-pointer inline-flex items-center gap-1"
-                  href="#"
+                  href="/services"
                   onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
                     if (setCurrentPage) {
                       setCurrentPage('services');

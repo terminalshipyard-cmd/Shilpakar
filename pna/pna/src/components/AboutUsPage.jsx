@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 
 // Core values derived from the firm's Mission, Vision, and Ethics
 const coreValues = [
@@ -45,6 +46,23 @@ const LOCATION_EMBED_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!
 export default function AboutUsPage({ setCurrentPage }) {
   return (
     <div className="w-full">
+      <Helmet>
+        <title>About Us | Prashidhda &amp; Associates Chartered Accountants, Kathmandu</title>
+        <meta
+          name="description"
+          content="Established under the Nepal Chartered Accountants Act, 1997 and merged in 2019 under Mr. Prashidhda Neupane, Prashidhda & Associates is a VAT-registered partnership firm in Kathmandu providing customized assurance and advisory services."
+        />
+        <link rel="canonical" href="https://www.capna.com.np/about" />
+        <meta
+          property="og:title"
+          content="About Us | Prashidhda & Associates Chartered Accountants, Kathmandu"
+        />
+        <meta
+          property="og:description"
+          content="Established under the Nepal Chartered Accountants Act, 1997 and merged in 2019 under Mr. Prashidhda Neupane, Prashidhda & Associates is a VAT-registered partnership firm in Kathmandu providing customized assurance and advisory services."
+        />
+        <meta property="og:url" content="https://www.capna.com.np/about" />
+      </Helmet>
       {/* ── Hero Section ── */}
       <section className="relative w-full ca-ledger-dark text-on-primary py-20 lg:py-28 overflow-hidden">
         <div className="relative w-full max-w-[1080px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg text-center flex flex-col items-center">

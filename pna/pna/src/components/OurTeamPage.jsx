@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 
 // LinkedIn SVG Icon Component
 function LinkedInIcon({ className = "w-4 h-4 fill-current" }) {
@@ -82,6 +83,23 @@ const teamMembers = [
 export default function OurTeamPage({ setCurrentPage }) {
   return (
     <div className="w-full">
+      <Helmet>
+        <title>Our Team | Prashidhda &amp; Associates Chartered Accountants, Kathmandu</title>
+        <meta
+          name="description"
+          content="Meet our Principal, Directors, and Manager — FCA/CPFA, ACCA, and semi-qualified CA professionals specializing in audit, assurance, consulting, advisory, BFIs, development sectors, and public finance."
+        />
+        <link rel="canonical" href="https://www.capna.com.np/team" />
+        <meta
+          property="og:title"
+          content="Our Team | Prashidhda & Associates Chartered Accountants, Kathmandu"
+        />
+        <meta
+          property="og:description"
+          content="Meet our Principal, Directors, and Manager — FCA/CPFA, ACCA, and semi-qualified CA professionals specializing in audit, assurance, consulting, advisory, BFIs, development sectors, and public finance."
+        />
+        <meta property="og:url" content="https://www.capna.com.np/team" />
+      </Helmet>
       {/* ── Hero Section ── */}
       <section className="relative w-full py-20 lg:py-24 overflow-hidden">
         <div className="relative w-full max-w-[1080px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg text-center flex flex-col items-center">

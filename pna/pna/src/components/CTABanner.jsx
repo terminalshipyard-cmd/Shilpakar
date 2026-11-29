@@ -26,10 +26,12 @@ export default function CTABanner({ setCurrentPage }) {
             <div className="flex flex-col sm:flex-row items-center gap-space-md">
               <a
                 className="inline-flex items-center gap-space-xs px-space-xl py-4 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary cursor-pointer"
-                href="#"
+                href="/contact"
                 onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
                   if (setCurrentPage) setCurrentPage('contact');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
                 <span>Schedule a Consultation</span>

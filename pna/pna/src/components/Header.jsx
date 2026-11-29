@@ -13,6 +13,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   const handleNavClick = (e, page) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     if (setCurrentPage) setCurrentPage(page);
     setMobileOpen(false);
@@ -20,6 +21,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
   };
 
   const handleServiceSelect = (e, serviceId) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     if (onSelectService) onSelectService(serviceId);
     if (setCurrentPage) setCurrentPage('service-detail');
@@ -38,7 +40,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
         <div className="flex items-center gap-space-md shrink-0">
           <a
             className="flex items-center rounded-xl px-1.5 py-1 hover:bg-white/60 transition-colors"
-            href="#"
+            href="/"
             onClick={(e) => handleNavClick(e, 'home')}
           >
             <img
@@ -60,7 +62,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                 ? 'bg-white/95 text-primary font-semibold shadow-[0_2px_8px_-2px_rgba(0,37,76,0.14),inset_0_1px_0_#ffffff]'
                 : 'text-on-surface-variant hover:text-primary hover:bg-white/50'
               }`}
-            href="#"
+            href="/"
             onClick={(e) => handleNavClick(e, 'home')}
           >
             Home
@@ -74,7 +76,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                   ? 'bg-white/95 text-primary font-semibold shadow-[0_2px_8px_-2px_rgba(0,37,76,0.14),inset_0_1px_0_#ffffff]'
                   : 'text-on-surface-variant hover:text-primary hover:bg-white/50'
                 }`}
-              href="#"
+              href="/services"
               onClick={(e) => handleNavClick(e, 'services')}
             >
               <span>Services</span>
@@ -91,7 +93,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                     Our practice areas
                   </span>
                   <a
-                    href="#"
+                    href="/services"
                     onClick={(e) => handleNavClick(e, 'services')}
                     className="font-label-md text-xs text-primary hover:underline font-medium"
                   >
@@ -105,7 +107,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                     return (
                       <a
                         key={s.id}
-                        href="#"
+                        href={`/services/${s.id}`}
                         onClick={(e) => handleServiceSelect(e, s.id)}
                         className={`px-3 py-2 text-sm rounded-xl flex items-center gap-2.5 transition-[background-color,color,transform] ${isActive
                             ? 'bg-white/95 text-primary font-semibold shadow-sm border border-primary/10'
@@ -134,7 +136,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                   ? 'bg-white/95 text-primary font-semibold shadow-[0_2px_8px_-2px_rgba(0,37,76,0.14),inset_0_1px_0_#ffffff]'
                   : 'text-on-surface-variant hover:text-primary hover:bg-white/50'
                 }`}
-              href="#"
+              href="/about"
               onClick={(e) => handleNavClick(e, 'about')}
             >
               <span>About Us</span>
@@ -149,10 +151,16 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                     (item === 'Firm Profile' && currentPage === 'about') ||
                     (item === 'Our Team' && currentPage === 'team') ||
                     (item === 'Open Positions' && currentPage === 'careers');
+                  const itemHref =
+                    item === 'Firm Profile'
+                      ? '/about'
+                      : item === 'Our Team'
+                        ? '/team'
+                        : '/careers';
                   return (
                     <a
                       key={item}
-                      href="#"
+                      href={itemHref}
                       onClick={(e) => {
                         if (item === 'Firm Profile') handleNavClick(e, 'about');
                         else if (item === 'Our Team') handleNavClick(e, 'team');
@@ -176,7 +184,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
         <div className="flex items-center gap-2.5 shrink-0">
           <a
             className="hidden sm:inline-flex items-center gap-2 bg-secondary-container text-on-primary font-title-md text-sm font-semibold px-4 py-2.5 rounded-xl btn-3d-primary hover:bg-secondary cursor-pointer"
-            href="#"
+            href="/contact"
             onClick={(e) => handleNavClick(e, 'contact')}
           >
             <span className="leading-none">Contact Us</span>
@@ -201,7 +209,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
       {mobileOpen && (
         <div className="pointer-events-auto lg:hidden max-w-[1380px] mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-2xl border border-primary/10 px-4 py-3.5 flex flex-col gap-1 max-h-[80vh] overflow-y-auto shadow-[0_24px_48px_-12px_rgba(0,37,76,0.24)]">
           <a
-            href="#"
+            href="/"
             className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'home' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
               }`}
             onClick={(e) => handleNavClick(e, 'home')}
@@ -226,7 +234,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
             {mobileServicesOpen && (
               <div className="mt-1.5 p-2 rounded-xl bg-surface-container-low/90 border border-primary/10 flex flex-col gap-1">
                 <a
-                  href="#"
+                  href="/services"
                   onClick={(e) => handleNavClick(e, 'services')}
                   className="px-3 py-2 text-sm text-secondary font-semibold rounded-lg hover:bg-white transition-colors"
                 >
@@ -237,7 +245,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
                   return (
                     <a
                       key={s.id}
-                      href="#"
+                      href={`/services/${s.id}`}
                       onClick={(e) => handleServiceSelect(e, s.id)}
                       className={`px-3 py-2 text-sm leading-snug rounded-lg flex items-center gap-2.5 transition-colors ${isActive
                           ? 'bg-white text-primary font-semibold shadow-sm'
@@ -256,7 +264,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
           </div>
 
           <a
-            href="#"
+            href="/about"
             className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'about' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
               }`}
             onClick={(e) => handleNavClick(e, 'about')}
@@ -265,7 +273,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
           </a>
 
           <a
-            href="#"
+            href="/team"
             className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'team' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
               }`}
             onClick={(e) => handleNavClick(e, 'team')}
@@ -274,7 +282,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
           </a>
 
           <a
-            href="#"
+            href="/careers"
             className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'careers' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
               }`}
             onClick={(e) => handleNavClick(e, 'careers')}
@@ -283,7 +291,7 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
           </a>
 
           <a
-            href="#"
+            href="/contact"
             className={`px-3.5 py-2.5 rounded-xl font-body-md text-[15px] transition-colors ${currentPage === 'contact' ? 'bg-primary/8 text-primary font-semibold' : 'text-primary/85 font-medium hover:bg-primary/5'
               }`}
             onClick={(e) => handleNavClick(e, 'contact')}

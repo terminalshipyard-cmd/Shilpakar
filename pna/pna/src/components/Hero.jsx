@@ -81,10 +81,12 @@ export default function Hero({ setCurrentPage }) {
             <div className="hero-stagger-4 flex flex-wrap items-center gap-space-md pt-space-xs">
               <a
                 className="inline-flex items-center gap-space-xs px-space-lg py-3.5 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary group cursor-pointer"
-                href="#"
+                href="/contact"
                 onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
                   if (setCurrentPage) setCurrentPage('contact');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
                 <span>Get Started</span>
@@ -94,10 +96,12 @@ export default function Hero({ setCurrentPage }) {
               </a>
               <a
                 className="inline-flex items-center gap-space-xs px-space-lg py-3.5 rounded-xl btn-3d-glass text-primary font-title-md text-title-md cursor-pointer"
-                href="#services-directory"
+                href="/services"
                 onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
                   if (setCurrentPage) setCurrentPage('services');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
                 <span>View Services</span>

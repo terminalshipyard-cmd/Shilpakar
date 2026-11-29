@@ -26,10 +26,12 @@ export default function AboutUs({ setCurrentPage }) {
           <div className="pt-space-xs">
             <a
               className="inline-flex items-center gap-space-xs px-space-lg py-3 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary cursor-pointer"
-              href="#"
+              href="/about"
               onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();
                 if (setCurrentPage) setCurrentPage('about');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
               <span>Explore Firm Profile</span>
