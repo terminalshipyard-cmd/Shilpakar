@@ -1,10 +1,11 @@
 import {
   applyApiSecurityHeaders,
+  checkRateLimit,
   isAllowedBrowserOrigin,
   verifyAdminRequest,
 } from './_auth.js';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default async function handler(req, res) {
   applyApiSecurityHeaders(res);
@@ -19,10 +20,24 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const contentType = req.headers['content-type'] || '';
+  if (!contentType.includes('application/json')) {
+    return res.status(415).json({ error: 'Unsupported media type' });
+  }
+
+  if (!checkRateLimit(req, res, { keyPrefix: 'subscribe', max: 5, windowMs: 60_000 })) {
+    return;
+  }
+
   const { email } = req.body || {};
   const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
 
-  if (!cleanEmail || !EMAIL_REGEX.test(cleanEmail)) {
+  if (
+    !cleanEmail ||
+    cleanEmail.length > 254 ||
+    /[\r\n]/.test(cleanEmail) ||
+    !EMAIL_REGEX.test(cleanEmail)
+  ) {
     return res.status(400).json({ error: 'Please provide a valid email address.' });
   }
 
@@ -144,7 +159,7 @@ export default async function handler(req, res) {
       ok: true,
       message: 'Subscribed! A welcome email with our latest newsletter has been sent.',
     });
-  } catch (err) {
-    return res.status(500).json({ error: err.message || 'Internal server error' });
+  } catch {
+    return res.status(500).json({ error: 'Unable to complete subscription right now. Please try again later.' });
   }
 }

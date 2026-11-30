@@ -10,6 +10,45 @@ export function applyApiSecurityHeaders(res) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+}
+
+const rateBuckets = new Map();
+
+export function checkRateLimit(req, res, { keyPrefix = 'api', max = 10, windowMs = 60_000 } = {}) {
+  const ip = getClientIp(req) || 'unknown';
+  const key = `${keyPrefix}:${ip}`;
+  const now = Date.now();
+
+  const entry = rateBuckets.get(key);
+  if (!entry || now > entry.resetAt) {
+    rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
+    if (rateBuckets.size > 1000) {
+      for (const [k, v] of rateBuckets) {
+        if (now > v.resetAt) rateBuckets.delete(k);
+      }
+    }
+    return true;
+  }
+
+  entry.count += 1;
+  if (entry.count > max) {
+    const retryAfter = Math.ceil((entry.resetAt - now) / 1000);
+    res.setHeader('Retry-After', String(Math.max(1, retryAfter)));
+    res.status(429).json({ error: 'Too many requests. Please try again shortly.' });
+    return false;
+  }
+
+  return true;
+}
+
+export function escapeHtml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
 }
 
 function getAllowedOrigins() {

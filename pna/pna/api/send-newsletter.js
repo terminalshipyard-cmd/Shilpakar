@@ -1,12 +1,21 @@
-import { verifyAdminRequest } from './_auth.js';
+import { checkRateLimit, escapeHtml, verifyAdminRequest } from './_auth.js';
 
 export default async function handler(req, res) {
+  if (!checkRateLimit(req, res, { keyPrefix: 'admin-newsletter', max: 10, windowMs: 60_000 })) {
+    return;
+  }
+
   if (!verifyAdminRequest(req, res)) {
     return;
   }
 
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const contentType = req.headers['content-type'] || '';
+  if (!contentType.includes('application/json')) {
+    return res.status(415).json({ error: 'Unsupported media type' });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -28,7 +37,16 @@ export default async function handler(req, res) {
     testEmail = '',
   } = req.body || {};
 
-  const pdfUrl = pdfPath.startsWith('http') ? pdfPath : `${siteUrl}${pdfPath}`;
+  const rawPdfUrl = pdfPath.startsWith('https://')
+    ? pdfPath
+    : pdfPath.startsWith('/')
+      ? `${siteUrl}${pdfPath}`
+      : `${siteUrl}/newsletters/budget-finance-bill-highlights-fy-2083-84.pdf`;
+
+  const safeSubject = escapeHtml(subject);
+  const safeSummary = escapeHtml(summary);
+  const safePdfUrl = escapeHtml(rawPdfUrl);
+  const safeSiteUrl = escapeHtml(siteUrl);
 
   try {
     let recipients = [];
@@ -62,10 +80,10 @@ export default async function handler(req, res) {
           <h2 style="margin: 0; color: #00254c;">Prashidhda &amp; Associates</h2>
           <p style="margin: 4px 0 0 0; color: #64748b; font-size: 13px;">Chartered Accountants · Newsletter</p>
         </div>
-        <h3 style="color: #00254c; margin-top: 0;">${subject}</h3>
-        <p style="color: #334155; line-height: 1.65; white-space: pre-line;">${summary}</p>
+        <h3 style="color: #00254c; margin-top: 0;">${safeSubject}</h3>
+        <p style="color: #334155; line-height: 1.65; white-space: pre-line;">${safeSummary}</p>
         <div style="margin: 28px 0;">
-          <a href="${pdfUrl}"
+          <a href="${safePdfUrl}"
              style="display: inline-block; padding: 12px 24px; background: #fd933f; color: #ffffff; text-decoration: none; border-radius: 999px; font-weight: 600;">
             Download Full Newsletter PDF
           </a>
@@ -73,7 +91,7 @@ export default async function handler(req, res) {
         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
         <p style="font-size: 12px; color: #64748b;">
           Prashidhda &amp; Associates · Kathmandu, Nepal ·
-          <a href="${siteUrl}" style="color: #00254c;">${siteUrl}</a>
+          <a href="${safeSiteUrl}" style="color: #00254c;">${safeSiteUrl}</a>
         </p>
       </div>
     `;
