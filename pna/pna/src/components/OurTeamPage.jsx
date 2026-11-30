@@ -53,7 +53,7 @@ const teamMembers = [
     role: 'Manager',
     image: '',
     phone: '',
-    email: '',
+    email: 'pawan@capna.com.np',
     linkedin: 'http://linkedin.com/in/pawan-khatiwada-2bb020235',
     description: 'Mr. Khatiwada is a professional with around 5 years of experience in the field of consulting and advisory. He majors in the audit of BFIs, development sectors, manufacturing industries, and multinational companies.',
     icon: 'person'
