@@ -50,10 +50,6 @@ export default function ServiceDetailPage({ serviceId, onSelectService, setCurre
 
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-space-md py-1 rounded-full bg-white/10 border border-white/15 text-secondary-fixed-dim font-label-md text-xs font-medium mb-space-sm">
-                <span className="material-symbols-outlined text-[18px] text-secondary-container">{service.icon}</span>
-                <span>Specialized practice area</span>
-              </div>
               <h1 className="font-display-lg text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white mb-space-sm">
                 {service.title}
               </h1>

@@ -1,11 +1,8 @@
-/**
- * Update these URLs with your official firm Facebook and LinkedIn pages.
- */
 export const SOCIAL_LINKS = [
   {
     id: 'facebook',
     name: 'Facebook',
-    href: 'https://www.facebook.com/',
+    href: 'https://www.facebook.com/prashidhdaassociates',
     ariaLabel: 'Prashidhda & Associates on Facebook',
     icon: (
       <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -16,7 +13,7 @@ export const SOCIAL_LINKS = [
   {
     id: 'linkedin',
     name: 'LinkedIn',
-    href: 'https://www.linkedin.com/',
+    href: 'https://www.linkedin.com/company/prashidhda-associates',
     ariaLabel: 'Prashidhda & Associates on LinkedIn',
     icon: (
       <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -39,13 +36,11 @@ export default function SocialLinks({ variant = 'light', showLabels = false }) {
           rel="noopener noreferrer"
           aria-label={item.ariaLabel}
           title={item.name}
-          className={`inline-flex items-center gap-2 rounded-xl transition-[background-color,border-color,color,transform] hover:-translate-y-0.5 ${
-            showLabels ? 'px-3.5 py-2 text-sm font-medium' : 'w-10 h-10 justify-center'
-          } ${
-            isDark
+          className={`inline-flex items-center gap-2 rounded-xl transition-[background-color,border-color,color,transform] hover:-translate-y-0.5 ${showLabels ? 'px-3.5 py-2 text-sm font-medium' : 'w-10 h-10 justify-center'
+            } ${isDark
               ? 'bg-white/10 border border-white/15 text-on-primary-container hover:bg-white/20 hover:text-on-primary hover:border-secondary-container/60'
               : 'glass-panel text-primary hover:text-secondary hover:border-secondary-container/60'
-          }`}
+            }`}
         >
           {item.icon}
           {showLabels && <span>{item.name}</span>}

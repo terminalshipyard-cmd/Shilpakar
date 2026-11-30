@@ -114,8 +114,8 @@ h1, h2, h3, h4 {
 /* ─── Glassmorphism Surfaces ───────────────────────────────── */
 .glass-panel {
   background: var(--pna-glass-bg);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
   border: 1px solid var(--pna-glass-border);
   box-shadow:
     0 12px 32px -12px rgba(0, 37, 76, 0.10),
@@ -124,8 +124,8 @@ h1, h2, h3, h4 {
 
 .glass-panel-strong {
   background: var(--pna-glass-bg-strong);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
   border: 1px solid var(--pna-glass-border);
   box-shadow:
     0 16px 40px -14px rgba(0, 37, 76, 0.12),
@@ -134,12 +134,22 @@ h1, h2, h3, h4 {
 
 .glass-panel-dark {
   background: var(--pna-glass-dark-bg);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
   border: 1px solid var(--pna-glass-dark-border);
   box-shadow:
     0 24px 48px -16px rgba(0, 18, 40, 0.45),
     0 1px 0 0 rgba(255, 255, 255, 0.18) inset;
+}
+
+@media (max-width: 767px) {
+  .glass-panel,
+  .glass-panel-strong,
+  .glass-panel-dark,
+  .btn-3d-glass {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
 }
 
 /* ─── 3D Modeling Stage & Volumetric Depth ─────────────────── */
@@ -153,10 +163,11 @@ h1, h2, h3, h4 {
 
 .card-3d-tilt {
   transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 420ms ease, border-color 420ms ease;
-  will-change: transform;
+  contain: layout style;
 }
 
 .card-3d-tilt:hover {
+  will-change: transform;
   transform: translateY(-4px) rotateX(2deg) rotateY(-1.5deg);
   box-shadow:
     0 20px 44px -14px rgba(0, 37, 76, 0.16),

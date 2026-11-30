@@ -24,9 +24,6 @@ export default function CareersPage({ setCurrentPage }) {
       {/* ── Hero Section ── */}
       <section className="relative w-full ca-ledger-dark text-on-primary py-20 lg:py-24 overflow-hidden">
         <div className="relative w-full max-w-[1080px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg text-center flex flex-col items-center">
-          <span className="px-space-md py-1 rounded-full bg-white/10 border border-white/15 text-secondary-fixed-dim font-label-md text-label-md font-medium mb-space-md">
-            Careers at Prashidhda &amp; Associates
-          </span>
           <h1 className="font-display-lg text-4xl lg:text-[54px] font-semibold tracking-tight leading-tight mb-space-md">
             Open Positions
           </h1>

@@ -66,9 +66,6 @@ export default function AboutUsPage({ setCurrentPage }) {
       {/* ── Hero Section ── */}
       <section className="relative w-full ca-ledger-dark text-on-primary py-20 lg:py-28 overflow-hidden">
         <div className="relative w-full max-w-[1080px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg text-center flex flex-col items-center">
-          <span className="px-space-md py-1 rounded-full bg-white/10 border border-white/15 text-secondary-fixed-dim font-label-md text-label-md font-medium mb-space-md">
-            Firm Profile &amp; Overview
-          </span>
           <h1 className="font-display-lg text-4xl lg:text-[54px] font-bold tracking-tight leading-tight mb-space-lg">
             Prashidhda &amp; Associates, Chartered
           </h1>
@@ -95,13 +92,13 @@ export default function AboutUsPage({ setCurrentPage }) {
 
               <div className="space-y-space-md font-body-md text-body-md text-on-surface-variant leading-relaxed">
                 <p>
-                  <strong className="text-primary font-semibold">Prashidhda &amp; Associates, Chartered</strong> is a premier Chartered Accountancy firm established under the <span className="text-on-surface font-medium">Nepal Chartered Accountants Act, 1997</span> and <span className="text-on-surface font-medium">Nepal Chartered Accountant Regulations, 2004</span>.
+                  <strong className="text-primary font-semibold">Prashidhda &amp; Associates, Chartered</strong> is a  Chartered Accountancy firm established under the <span className="text-on-surface font-medium">Nepal Chartered Accountants Act, 1997</span> and <span className="text-on-surface font-medium">Nepal Chartered Accountant Regulations, 2004</span>.
                 </p>
                 <p>
-                  The firm has been registered as a partnership firm under the joint leadership of <strong className="text-primary font-semibold">Mr. Prashidhda Neupane</strong>, Chartered Accountant.
+                  The firm has been registered under the leadership of <strong className="text-primary font-semibold">Mr. Prashidhda Neupane</strong>, Chartered Accountant.
                 </p>
                 <p>
-                  The firm was merged in <strong className="text-primary font-semibold">2019</strong> with two predecessor firms established in 2018, consolidating deep technical competence, industry insight, and professional stewardship.
+                  The firm was merged in 2019 as Shrestha & Neupane Associates, Chartered Accountants, for 6 years and was later converted a proprietor firm in 2026. The firm was established in 2018.
                 </p>
                 <p>
                   The firm is duly registered under VAT at the Inland Revenue Office, Government of Nepal.
@@ -187,9 +184,6 @@ export default function AboutUsPage({ setCurrentPage }) {
         <div className="w-full max-w-[1380px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg">
 
           <div className="text-center mb-space-xl max-w-3xl mx-auto">
-            <span className="px-space-md py-1 rounded-full glass-panel text-secondary font-label-md text-label-md font-medium mb-space-sm inline-block">
-              Our Compass
-            </span>
             <h2 className="font-headline-xl text-3xl lg:text-[40px] text-primary font-bold tracking-tight">
               Mission, Vision &amp; Ethics
             </h2>
@@ -274,9 +268,6 @@ export default function AboutUsPage({ setCurrentPage }) {
       <section className="w-full py-space-xl lg:py-24">
         <div className="w-full max-w-[1380px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg">
           <div className="text-center mb-space-xl">
-            <span className="px-space-md py-1 rounded-full glass-panel text-secondary font-label-md text-label-md font-medium mb-space-sm inline-block">
-              Guiding Principles
-            </span>
             <h2 className="font-headline-xl text-3xl lg:text-[40px] text-primary font-bold tracking-tight mb-space-sm">
               Our Core Values
             </h2>

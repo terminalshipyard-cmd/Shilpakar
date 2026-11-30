@@ -128,10 +128,6 @@ export default function ContactUs() {
 
           {/* ── Left: Info ─────────────────────────────────── */}
           <div className="flex flex-col gap-space-md">
-            <span className="self-start px-space-md py-1 rounded-full glass-panel text-secondary font-label-md text-label-md font-medium">
-              Get in touch
-            </span>
-
             <h2 className="font-headline-xl text-[32px] lg:text-[40px] text-primary font-bold tracking-tight leading-snug">
               Let's Discuss Your Financial Goals
             </h2>

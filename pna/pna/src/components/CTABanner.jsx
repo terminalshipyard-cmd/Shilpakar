@@ -7,11 +7,6 @@ export default function CTABanner({ setCurrentPage }) {
       <div className="relative w-full max-w-[1380px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg">
         <RevealOnScroll>
           <div className="glass-panel-dark rounded-3xl p-8 sm:p-12 lg:p-16 text-center flex flex-col items-center">
-            {/* Section label */}
-            <span className="font-label-md text-label-md text-secondary-fixed-dim font-medium mb-space-sm block">
-              Free initial consultation
-            </span>
-
             {/* Headline */}
             <h2 className="font-headline-xl text-headline-xl lg:text-display-lg text-on-primary font-bold max-w-4xl tracking-tight mb-space-md">
               Partner with Experienced Financial Experts to Secure Your Business Future

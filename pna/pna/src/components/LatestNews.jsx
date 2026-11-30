@@ -1,5 +1,25 @@
+import NewsletterSubscribe from './NewsletterSubscribe';
+
 const newsItems = [
-  //adding news items
+  {
+    id: 'budget-finance-bill-2083-84',
+    type: 'newsletter',
+    title: 'Highlights on Budget & Finance Bill Amendments — FY 2083/84',
+    description:
+      'A comparative 25-page guide summarizing key changes in the Finance Bill, 2083 — covering revised individual income tax slabs, IT sector sweat equity exemptions, transfer pricing & Safe Harbour rules, securities and land/building capital gains rates, VAT Act amendments, and penalty waivers for non-compliers.',
+    date: 'FY 2083/84 (2026)',
+    headerLabel: 'Budget & Finance Bill',
+    badgeBg: 'bg-primary',
+    badgeText: 'text-on-primary',
+    accentColor: 'bg-secondary-container',
+    headerIcon: 'analytics',
+    footerTag: 'Newsletter · 25 Pages',
+    footerTagColor: 'text-secondary',
+    fileSize: '382 KB',
+    downloadHref: '/newsletters/budget-finance-bill-highlights-fy-2083-84.pdf',
+    downloadFilename: 'Highlights-on-Budget-and-Finance-Bill-Amendments-FY-2083-84.pdf',
+    downloadLabel: 'Download PDF',
+  },
 ];
 
 // ── Thumbnail sub-components ──────────────────────────────────────────────────
@@ -114,11 +134,21 @@ function NewsRow({ item }) {
             {item.date}
           </span>
           <a
-            className="inline-flex items-center gap-1 font-semibold text-secondary hover:text-primary transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary-container/15 text-secondary hover:bg-secondary-container hover:text-on-primary font-semibold transition-colors"
             href={item.downloadHref}
+            download={item.downloadFilename || true}
           >
             <span className="material-symbols-outlined text-[18px]">download</span>
             <span>{item.downloadLabel}</span>
+          </a>
+          <a
+            className="inline-flex items-center gap-1 font-medium text-primary hover:text-secondary transition-colors"
+            href={item.downloadHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+            <span>View PDF</span>
           </a>
         </div>
       </div>
@@ -161,6 +191,9 @@ export default function LatestNews() {
             </p>
           </div>
         )}
+
+        {/* Newsletter Subscription Card (newsletter-1 reference) */}
+        <NewsletterSubscribe />
       </div>
     </section>
   );

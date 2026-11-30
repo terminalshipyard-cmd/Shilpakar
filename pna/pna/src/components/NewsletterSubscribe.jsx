@@ -1,0 +1,143 @@
+import { useState } from 'react';
+
+export default function NewsletterSubscribe({
+  heading = 'Stay Ahead on Nepal Tax & Regulatory Updates',
+  subheading = 'Subscribe to receive our Budget & Finance Bill analyses, ICAN updates, and compliance alerts directly in your inbox.',
+  placeholder = 'Enter your email address',
+  buttonText = 'Subscribe',
+  disclaimer = 'No spam. Only statutory updates, tax alerts, and firm newsletters. Unsubscribe anytime.',
+}) {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  const [feedback, setFeedback] = useState('');
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const trimmed = email.trim();
+    if (!trimmed) return;
+
+    setStatus('loading');
+    setFeedback('');
+
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trimmed }),
+      });
+
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Subscription failed.');
+        }
+        setStatus('success');
+        setFeedback(data.message || 'Subscribed! Check your inbox for our latest newsletter.');
+        setEmail('');
+        return;
+      }
+
+      // Fallback when running static preview/Vite dev without /api serverless runtime
+      const fallbackRes = await fetch('https://formsubmit.co/ajax/infocapna@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          email: trimmed,
+          _subject: `New Newsletter Subscriber: ${trimmed}`,
+          message: `Please add ${trimmed} to the Prashidhda & Associates newsletter mailing list.`,
+          _template: 'table',
+        }),
+      });
+
+      if (!fallbackRes.ok) {
+        throw new Error('Could not complete subscription right now.');
+      }
+
+      setStatus('success');
+      setFeedback('Subscribed! Your email has been registered for future newsletters.');
+      setEmail('');
+    } catch (err) {
+      setStatus('error');
+      setFeedback(err.message || 'Something went wrong. Please try again.');
+    }
+  }
+
+  return (
+    <div className="bg-primary text-on-primary relative mx-auto w-full max-w-5xl overflow-hidden rounded-[2rem] px-6 py-14 text-center shadow-xl sm:rounded-[2.5rem] md:px-12 md:py-20 lg:py-24 mt-space-xl">
+      {/* Concentric decorative rings — top left (newsletter-1 reference) */}
+      <div className="pointer-events-none absolute top-0 left-0 opacity-20" aria-hidden="true">
+        <div className="border-on-primary absolute top-0 left-0 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] sm:h-[400px] sm:w-[400px]" />
+        <div className="border-on-primary absolute top-0 left-0 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] sm:h-[480px] sm:w-[480px]" />
+        <div className="border-on-primary absolute top-0 left-0 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] sm:h-[560px] sm:w-[560px]" />
+      </div>
+
+      {/* Concentric decorative rings — bottom right */}
+      <div className="pointer-events-none absolute right-0 bottom-0 opacity-20" aria-hidden="true">
+        <div className="border-on-primary absolute right-0 bottom-0 h-[300px] w-[300px] translate-x-1/2 translate-y-1/2 rounded-full border-[1.5px] sm:h-[400px] sm:w-[400px]" />
+        <div className="border-on-primary absolute right-0 bottom-0 h-[350px] w-[350px] translate-x-1/2 translate-y-1/2 rounded-full border-[1.5px] sm:h-[480px] sm:w-[480px]" />
+        <div className="border-on-primary absolute right-0 bottom-0 h-[400px] w-[400px] translate-x-1/2 translate-y-1/2 rounded-full border-[1.5px] sm:h-[560px] sm:w-[560px]" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
+        <h2 className="mb-4 max-w-xl text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl sm:leading-tight md:text-5xl md:leading-tight">
+          {heading}
+        </h2>
+
+        {subheading && (
+          <p className="mb-6 max-w-xl text-base text-on-primary-container text-balance opacity-90 sm:text-lg">
+            {subheading}
+          </p>
+        )}
+
+        <form
+          onSubmit={handleSubmit}
+          className="sm:bg-white mx-auto mt-6 mb-5 flex w-full flex-col items-center gap-3 shadow-lg sm:mt-8 sm:max-w-xl sm:flex-row sm:gap-0 sm:rounded-full sm:p-2"
+        >
+          <label htmlFor="newsletter-email" className="sr-only">
+            Email address
+          </label>
+          <input
+            id="newsletter-email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder={placeholder}
+            required
+            disabled={status === 'loading'}
+            className="text-primary bg-white placeholder:text-on-surface-variant/60 h-14 w-full rounded-full border-none px-6 text-base shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-secondary-container sm:flex-1 sm:rounded-none sm:rounded-l-full sm:bg-transparent sm:shadow-none sm:focus-visible:ring-0"
+          />
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="h-14 w-full shrink-0 rounded-full bg-secondary-container hover:bg-secondary text-on-primary px-8 text-base font-semibold shadow-sm transition-[background-color,transform] hover:scale-[1.02] disabled:opacity-70 disabled:cursor-not-allowed sm:w-auto sm:shadow-none cursor-pointer"
+          >
+            {status === 'loading' ? 'Subscribing...' : buttonText}
+          </button>
+        </form>
+
+        {feedback && (
+          <p
+            role="status"
+            className={`mb-2 text-sm font-medium px-4 py-2 rounded-full ${
+              status === 'error'
+                ? 'bg-red-500/20 text-red-100 border border-red-300/30'
+                : 'bg-emerald-500/20 text-emerald-100 border border-emerald-300/30'
+            }`}
+          >
+            {feedback}
+          </p>
+        )}
+
+        {disclaimer && (
+          <p className="mx-auto mt-2 max-w-md text-center text-xs font-medium text-on-primary-container text-balance opacity-80 sm:text-sm">
+            {disclaimer}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}

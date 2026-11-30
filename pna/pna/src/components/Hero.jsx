@@ -17,7 +17,7 @@ const stats = [
   },
   {
     number: '100%',
-    label: 'Ethical Standards',
+    label: 'Quality Professional Service',
     color: '#34d399',
     description:
       'Giving optimal consideration to professional ethics, quality of work, independence, and competence.',
@@ -41,48 +41,52 @@ export default function Hero({ setCurrentPage }) {
     setTilt({ rotateX: 4, rotateY: -6 });
   };
 
+  const handleScrollDown = () => {
+    const nextSection = document.getElementById('about-us') || document.getElementById('services-directory');
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="relative w-full ca-ledger-bg overflow-hidden border-b border-primary/10">
-      {/* Subtle architectural balance-sheet axis lines */}
+    <section className="relative w-full min-h-[calc(100vh-80px)] flex flex-col justify-between ca-ledger-bg overflow-hidden border-b border-primary/10">
+      {/* Soft ambient editorial light-field & architectural axis lines */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="max-w-[1380px] mx-auto h-full border-x border-primary/[0.04]" />
+        <div className="absolute -top-32 -right-32 w-[560px] h-[560px] rounded-full bg-secondary-container/[0.07] blur-3xl" />
+        <div className="absolute -bottom-40 -left-24 w-[480px] h-[480px] rounded-full bg-primary/[0.05] blur-3xl" />
+        <div className="max-w-[1440px] mx-auto h-full border-x border-primary/[0.04]" />
       </div>
 
-      <div className="relative w-full max-w-[1380px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg py-space-xl lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+      {/* Main Content Area */}
+      <div className="relative z-10 flex-1 flex items-center w-full max-w-[1440px] mx-auto px-margin-sm md:px-margin lg:px-16 xl:px-24 py-12 md:py-20">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
 
           {/* ── Left Column ─────────────────────────────────── */}
           <div className="lg:col-span-6 flex flex-col gap-space-md z-10">
 
-            {/* Glass Trust Pill */}
-            <div className="hero-stagger-1 inline-flex items-center gap-space-sm self-start px-space-md py-1.5 rounded-full glass-panel text-primary">
-              <span className="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
-              <span className="font-label-md text-label-md font-medium text-primary">
-                Chartered Accountancy firm — Nepal CA Act, 1997
-              </span>
-            </div>
-
-            {/* Headline */}
-            <h1 className="hero-stagger-2 font-display-lg text-display-lg text-primary tracking-tight leading-[1.08] break-words">
+            {/* Headline — editorial scale with serif italic accent */}
+            <h1 className="hero-stagger-1 text-[30px] sm:text-5xl lg:text-[62px] font-medium text-primary tracking-tight leading-[1.08] break-words">
               <span className="sr-only">Prashidhda &amp; Associates — Chartered Accountants: </span>
               Trustworthy.<br />
               Experienced.<br />
-              <span className="text-primary-container relative inline-block">
+              <span className="italic font-serif font-medium text-secondary relative inline-block">
                 Professional.
-                <span className="absolute left-0 -bottom-1.5 w-full h-1 bg-secondary-container rounded-full" />
+                <span className="absolute left-0 -bottom-1.5 w-full h-[3px] bg-secondary-container/85 rounded-full" />
               </span>
             </h1>
 
             {/* Paragraph */}
-            <p className="hero-stagger-3 font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+            <p className="hero-stagger-2 font-body-lg text-base md:text-lg text-on-surface-variant max-w-xl leading-relaxed">
               Committed to providing consistent, customized, and qualitative assurance and advisory services. We merge rigorous ethical standards with modern technological efficiency to empower enterprises across Nepal.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="hero-stagger-4 flex flex-wrap items-center gap-space-md pt-space-xs">
+            {/* Pill CTA Buttons */}
+            <div className="hero-stagger-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
               <ThreeButton
                 variant="primary"
-                className="inline-flex items-center gap-space-xs px-space-lg py-3.5 rounded-xl bg-secondary-container text-on-primary font-title-md text-title-md btn-3d-primary hover:bg-secondary group cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-full px-8 h-12 bg-secondary-container text-on-primary text-sm md:text-base font-medium shadow-[0_0_0_1px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_-4px_rgba(253,147,63,0.45)] hover:bg-secondary transition-[background-color,transform,box-shadow] group cursor-pointer"
                 href="/contact"
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -92,13 +96,13 @@ export default function Hero({ setCurrentPage }) {
                 }}
               >
                 <span>Get Started</span>
-                <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">
+                <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">
                   arrow_forward
                 </span>
               </ThreeButton>
               <ThreeButton
                 variant="glass"
-                className="inline-flex items-center gap-space-xs px-space-lg py-3.5 rounded-xl btn-3d-glass text-primary font-title-md text-title-md cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-full px-8 h-12 btn-3d-glass text-primary text-sm md:text-base font-medium cursor-pointer"
                 href="/services"
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -108,14 +112,8 @@ export default function Hero({ setCurrentPage }) {
                 }}
               >
                 <span>View Services</span>
-                <span className="material-symbols-outlined text-[20px]">expand_more</span>
+                <span className="material-symbols-outlined text-[18px]">expand_more</span>
               </ThreeButton>
-            </div>
-
-            {/* Client Proof */}
-            <div className="pt-space-sm flex items-center gap-space-sm text-on-surface-variant font-body-sm text-body-sm">
-              <span className="material-symbols-outlined text-secondary text-[20px]">corporate_fare</span>
-              <span>Serving BFIs, Development Sectors, IT, Energy &amp; Commercial Enterprises in Nepal</span>
             </div>
           </div>
 
@@ -206,6 +204,25 @@ export default function Hero({ setCurrentPage }) {
           </div>
 
         </div>
+      </div>
+
+      {/* Bottom Editorial Utility Bar (hero-2 style reference) */}
+      <div className="hero-stagger-4 relative z-10 flex flex-col md:flex-row items-center justify-between w-full max-w-[1440px] mx-auto px-margin-sm md:px-margin lg:px-16 xl:px-24 pb-8 md:pb-10 gap-y-4 gap-x-6">
+        <div className="flex items-center gap-2.5 text-on-surface-variant text-sm md:text-[15px] w-full md:w-auto justify-center md:justify-start">
+          <span className="material-symbols-outlined text-secondary text-[19px] shrink-0">corporate_fare</span>
+          <span>Serving BFIs, Development Sectors, IT, Energy &amp; Commercial Enterprises in Nepal</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleScrollDown}
+          className="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary text-sm md:text-[15px] font-medium transition-colors cursor-pointer group shrink-0"
+        >
+          <span>Scroll to Discover</span>
+          <span className="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:translate-y-1 motion-safe:animate-bounce">
+            arrow_downward
+          </span>
+        </button>
       </div>
     </section>
   );

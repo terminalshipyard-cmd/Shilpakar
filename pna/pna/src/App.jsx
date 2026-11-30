@@ -1,19 +1,21 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import logo from './assets/logo.png';
-import ThreeTransitionVeil from './components/ThreeTransitionVeil';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import LatestNews from './components/LatestNews';
 import AboutUs from './components/AboutUs';
-import AboutUsPage from './components/AboutUsPage';
-import OurTeamPage from './components/OurTeamPage';
-import CareersPage from './components/CareersPage';
 import Services from './components/Services';
-import ServiceDetailPage from './components/ServiceDetailPage';
 import CTABanner from './components/CTABanner';
-import ContactUs from './components/ContactUs';
 import Footer from './components/Footer';
+
+const ThreeTransitionVeil = lazy(() => import('./components/ThreeTransitionVeil'));
+const AboutUsPage = lazy(() => import('./components/AboutUsPage'));
+const OurTeamPage = lazy(() => import('./components/OurTeamPage'));
+const CareersPage = lazy(() => import('./components/CareersPage'));
+const ServiceDetailPage = lazy(() => import('./components/ServiceDetailPage'));
+const ContactUs = lazy(() => import('./components/ContactUs'));
+const NewsletterAdminPage = lazy(() => import('./components/NewsletterAdminPage'));
 
 const VALID_PAGES = new Set([
   'home',
@@ -23,6 +25,7 @@ const VALID_PAGES = new Set([
   'team',
   'careers',
   'contact',
+  'newsletter-admin',
 ]);
 const DEFAULT_SERVICE_ID = 'statutory-internal-audit';
 const SESSION_KEY = 'pna_nav_state';
@@ -224,7 +227,9 @@ export default function App() {
             introPhase === 'fading' ? 'opacity-0 scale-[1.03]' : 'opacity-100 scale-100'
           }`}
         >
-          <ThreeTransitionVeil fading={introPhase === 'fading'} />
+          <Suspense fallback={null}>
+            <ThreeTransitionVeil fading={introPhase === 'fading'} />
+          </Suspense>
           <div className="relative z-10 intro-logo-in glass-panel-strong rounded-3xl mx-4 px-6 py-6 sm:px-10 sm:py-8 flex flex-col items-center gap-3.5 text-center shadow-[0_28px_60px_-16px_rgba(0,37,76,0.2)]">
             <img
               src={logo}
@@ -330,29 +335,35 @@ export default function App() {
             </>
           )}
 
-          {currentPage === 'service-detail' && (
-            <ServiceDetailPage 
-              serviceId={selectedServiceId} 
-              onSelectService={handleSelectService} 
-              setCurrentPage={setCurrentPage} 
-            />
-          )}
+          <Suspense fallback={null}>
+            {currentPage === 'service-detail' && (
+              <ServiceDetailPage 
+                serviceId={selectedServiceId} 
+                onSelectService={handleSelectService} 
+                setCurrentPage={setCurrentPage} 
+              />
+            )}
 
-          {currentPage === 'about' && (
-            <AboutUsPage setCurrentPage={setCurrentPage} />
-          )}
+            {currentPage === 'about' && (
+              <AboutUsPage setCurrentPage={setCurrentPage} />
+            )}
 
-          {currentPage === 'team' && (
-            <OurTeamPage setCurrentPage={setCurrentPage} />
-          )}
+            {currentPage === 'team' && (
+              <OurTeamPage setCurrentPage={setCurrentPage} />
+            )}
 
-          {currentPage === 'careers' && (
-            <CareersPage setCurrentPage={setCurrentPage} />
-          )}
+            {currentPage === 'careers' && (
+              <CareersPage setCurrentPage={setCurrentPage} />
+            )}
 
-          {currentPage === 'contact' && (
-            <ContactUs />
-          )}
+            {currentPage === 'contact' && (
+              <ContactUs />
+            )}
+
+            {currentPage === 'newsletter-admin' && (
+              <NewsletterAdminPage />
+            )}
+          </Suspense>
 
         </div>
       </main>

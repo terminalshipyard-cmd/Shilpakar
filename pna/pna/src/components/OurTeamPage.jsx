@@ -21,12 +21,12 @@ const getImageSrc = (image) => {
 const teamMembers = [
   {
     name: 'Mr Prashidhda Neupane FCA,CPFA',
-    role: 'Principal',
+    role: 'Principal Consultant',
     image: '/team/prashidhdha.png',
     phone: '+977',
-    email: 'prashidhda@gmail.com',
-    linkedin: '',
-    description: 'Mr. Neupane has professional experience of around 9 years in the field of audit, advisory, assurance engagements, accounting and has worked with many industries; mainly Banks & Financial Institutions, Development Sectors, Information Technology, Energy sector, Service Industry, Education Industry, Manufacturing & Retail Industries, Hospitality Companies, Governmental Organizations & so on. He qualified from the Institute of Chartered Accountants of Nepal from 2017. He also has been involved as a resource Personnel to many trainings organized by Banks & Financial Institutions, Development Organizations and Governmental Organizations and has keen interest in Public Finance.',
+    email: 'prashidhda@capna.com.np',
+    linkedin: 'https://www.linkedin.com/in/prashidhda-neupane-a324bb98',
+    description: 'Mr. Neupane is a seasoned professional with around 9 years of experience in audit, advisory, and assurance. A qualified ICAN member since 2017, he serves as resource personnel across BFIs, development organizations, and government bodies',
     icon: 'person'
   },
   {
@@ -35,9 +35,8 @@ const teamMembers = [
     image: '/team/ujwal.png',
     phone: '',
     email: '',
-    linkedin: '',
-    description: 'Mr. Shrestha qualified as an ACCA member in 2019 and has around 6 years of professional experience working in various industries.',
-    icon: 'person'
+    linkedin: 'https://www.linkedin.com/in/ujal-shrestha-b04b9a118',
+    description: 'Mr. Shrestha is a seasoned professional with around 8 years of experience across various industries. A qualified ACCA member since 2019, he brings broad expertise in financial oversight and organizational advisory.'
   },
   {
     name: 'Mr Bibek Gurung',
@@ -45,8 +44,8 @@ const teamMembers = [
     image: '/team/bibek.png',
     phone: '',
     email: '',
-    linkedin: '',
-    description: 'Mr. Gurung is a semi-qualified CA and has experience of around 8 years in the field of consulting and advisory.',
+    linkedin: 'https://www.linkedin.com/in/bibek-gurung8',
+    description: 'Mr. Gurung is a seasoned professional with around 8 years of experience in the field of consulting and advisory. He focuses on guiding clients through strategic, operational, and financial challenges.',
     icon: 'person'
   },
   {
@@ -55,27 +54,8 @@ const teamMembers = [
     image: '',
     phone: '',
     email: '',
-    linkedin: '',
-    description: 'Ms. Katwal is a Semi-Qualified CA and has experience of around 4 years in the field of consulting and advisory. She majors her experience in the development sector, BFIs and multinational companies.',
-    icon: 'person'
-  },
-  {
-    name: 'Team Member 5',
-    role: '',
-    image: '',
-    phone: '',
-    email: '',
-    linkedin: '',
-    description: '',
-    icon: 'person'
-  },
-  {
-    name: 'Team Member 6',
-    role: '',
-    image: '',
-    email: '',
-    linkedin: '',
-    description: '',
+    linkedin: 'http://linkedin.com/in/pawan-khatiwada-2bb020235',
+    description: 'Mr. Khatiwada is a professional with around 5 years of experience in the field of consulting and advisory. He majors in the audit of BFIs, development sectors, manufacturing industries, and multinational companies.',
     icon: 'person'
   },
 ];
@@ -103,9 +83,6 @@ export default function OurTeamPage({ setCurrentPage }) {
       {/* ── Hero Section ── */}
       <section className="relative w-full py-20 lg:py-24 overflow-hidden">
         <div className="relative w-full max-w-[1080px] mx-auto px-margin-sm md:px-margin lg:px-margin-lg text-center flex flex-col items-center">
-          <span className="px-space-md py-1 rounded-full glass-panel text-secondary font-label-md text-label-md font-medium mb-space-md">
-            Our people
-          </span>
           <h1 className="font-display-lg text-4xl lg:text-[56px] text-primary font-bold tracking-tight leading-tight mb-space-lg">
             Meet the Minds Behind Your Financial Success
           </h1>
@@ -151,7 +128,7 @@ export default function OurTeamPage({ setCurrentPage }) {
                           <span className="material-symbols-outlined text-[36px] text-primary">{member.icon || 'person'}</span>
                         </div>
                         <span className="font-label-md text-[10px] text-on-surface-variant/70 uppercase tracking-wider font-semibold">
-                          Add Photo
+                          Photo
                         </span>
                       </div>
                     </div>

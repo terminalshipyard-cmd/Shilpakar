@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /newsletter-admin
 
 Sitemap: https://www.capna.com.np/sitemap.xml

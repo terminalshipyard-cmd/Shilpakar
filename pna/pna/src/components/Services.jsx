@@ -52,9 +52,6 @@ export default function Services({ setCurrentPage, onSelectService }) {
 
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-space-xl">
-          <span className="px-space-md py-1 rounded-full bg-surface-container-high text-secondary font-label-md text-label-md font-medium mb-space-sm">
-            Our services
-          </span>
           <h2 className="font-headline-xl text-3xl lg:text-[42px] text-primary font-bold tracking-tight mb-space-sm">
             Comprehensive Assurance &amp; Advisory Services
           </h2>

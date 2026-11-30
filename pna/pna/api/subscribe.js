@@ -1,0 +1,101 @@
+import {
+  applyApiSecurityHeaders,
+  isAllowedBrowserOrigin,
+  verifyAdminRequest,
+} from './_auth.js';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export default async function handler(req, res) {
+  applyApiSecurityHeaders(res);
+
+  if (process.env.API_LOCKDOWN === 'true') {
+    if (!verifyAdminRequest(req, res)) return;
+  } else if (!isAllowedBrowserOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const { email } = req.body || {};
+  const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+
+  if (!cleanEmail || !EMAIL_REGEX.test(cleanEmail)) {
+    return res.status(400).json({ error: 'Please provide a valid email address.' });
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const audienceId = process.env.RESEND_AUDIENCE_ID;
+  const fromEmail =
+    process.env.NEWSLETTER_FROM_EMAIL || 'Prashidhda & Associates <newsletter@capna.com.np>';
+  const siteUrl = process.env.SITE_URL || 'https://www.capna.com.np';
+
+  if (!apiKey || !audienceId) {
+    return res.status(503).json({
+      error:
+        'Newsletter service is not configured yet. Please set RESEND_API_KEY and RESEND_AUDIENCE_ID in environment variables.',
+    });
+  }
+
+  try {
+    // 1. Add contact to Resend Audience
+    const contactRes = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email: cleanEmail,
+        unsubscribed: false,
+      }),
+    });
+
+    if (!contactRes.ok) {
+      const errData = await contactRes.json().catch(() => ({}));
+      throw new Error(errData.message || 'Failed to register subscriber.');
+    }
+
+    // 2. Send welcome email with link to latest newsletter
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [cleanEmail],
+        subject: 'Welcome to Prashidhda & Associates Newsletter',
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #00254c;">
+            <h2 style="color: #00254c;">Thank you for subscribing</h2>
+            <p style="color: #334155; line-height: 1.6;">
+              You are now subscribed to newsletters, tax circulars, and Finance Bill updates from
+              <strong>Prashidhda &amp; Associates, Chartered Accountants</strong>.
+            </p>
+            <div style="margin: 24px 0; padding: 16px; background: #f8fafc; border-left: 4px solid #fd933f; border-radius: 6px;">
+              <p style="margin: 0 0 8px 0; font-weight: bold;">Latest Release: Highlights on Budget &amp; Finance Bill Amendments — FY 2083/84</p>
+              <a href="${siteUrl}/newsletters/budget-finance-bill-highlights-fy-2083-84.pdf"
+                 style="display: inline-block; padding: 10px 18px; background: #fd933f; color: #ffffff; text-decoration: none; border-radius: 999px; font-weight: 600;">
+                Download PDF (25 Pages)
+              </a>
+            </div>
+            <p style="font-size: 12px; color: #64748b;">
+              Prashidhda &amp; Associates · Kathmandu, Nepal · <a href="${siteUrl}" style="color: #00254c;">${siteUrl}</a>
+            </p>
+          </div>
+        `,
+      }),
+    });
+
+    return res.status(200).json({
+      ok: true,
+      message: 'Subscribed! A welcome email with our latest newsletter has been sent.',
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Internal server error' });
+  }
+}

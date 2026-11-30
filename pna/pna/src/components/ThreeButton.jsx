@@ -134,7 +134,12 @@ export default function ThreeButton({
     let currentRotSpeed = 0.012;
     const clock = new THREE.Clock();
 
+    let isVisible = true;
     const animate = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       const elapsed = clock.getElapsedTime();
       const s = stateRef.current;
 
@@ -169,9 +174,26 @@ export default function ThreeButton({
       rafId = requestAnimationFrame(animate);
     };
 
+    const io = new IntersectionObserver(
+      (entries) => {
+        const nowVisible = Boolean(entries[0]?.isIntersecting);
+        if (nowVisible === isVisible) return;
+        isVisible = nowVisible;
+        if (isVisible && !rafId) {
+          rafId = requestAnimationFrame(animate);
+        } else if (!isVisible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(host);
+
     rafId = requestAnimationFrame(animate);
 
     return () => {
+      io.disconnect();
       cancelAnimationFrame(rafId);
       ro.disconnect();
       coreGeo.dispose();
