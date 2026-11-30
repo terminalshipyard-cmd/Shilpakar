@@ -34,7 +34,7 @@ const teamMembers = [
     role: 'Director',
     image: '/team/ujwal.png',
     phone: '',
-    email: '',
+    email: 'ujal@capna.com.np',
     linkedin: 'https://www.linkedin.com/in/ujal-shrestha-b04b9a118',
     description: 'Mr. Shrestha is a seasoned professional with around 8 years of experience across various industries. A qualified ACCA member since 2019, he brings broad expertise in financial oversight and organizational advisory.'
   },
@@ -43,7 +43,7 @@ const teamMembers = [
     role: 'Director',
     image: '/team/bibek.png',
     phone: '',
-    email: '',
+    email: 'bibek@capna.com.np',
     linkedin: 'https://www.linkedin.com/in/bibek-gurung8',
     description: 'Mr. Gurung is a seasoned professional with around 8 years of experience in the field of consulting and advisory. He focuses on guiding clients through strategic, operational, and financial challenges.',
     icon: 'person'
