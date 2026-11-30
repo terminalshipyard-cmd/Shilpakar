@@ -19,26 +19,47 @@ export default function NewsletterSubscribe({
     setStatus('loading');
     setFeedback('');
 
-    try {
-      const res = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: trimmed }),
-      });
+    // In Vite dev mode there is no serverless /api runtime — go straight to formsubmit fallback
+    const isDev = import.meta.env.DEV;
 
-      const contentType = res.headers.get('content-type') || '';
-      if (contentType.includes('application/json')) {
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || 'Subscription failed.');
+    if (!isDev) {
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: trimmed }),
+          signal: controller.signal,
+        });
+        clearTimeout(timeout);
+
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const data = await res.json();
+          if (res.ok) {
+            setStatus('success');
+            setFeedback(data.message || 'Subscribed! Check your inbox for our latest newsletter.');
+            setEmail('');
+            return;
+          }
+          // Real API error — show it, don't fall through to formsubmit
+          setStatus('error');
+          setFeedback(data.error || 'Subscription failed. Please try again.');
+          return;
         }
-        setStatus('success');
-        setFeedback(data.message || 'Subscribed! Check your inbox for our latest newsletter.');
-        setEmail('');
-        return;
+        // Non-JSON (unexpected) — fall through to formsubmit below
+      } catch {
+        // AbortError (timeout) or network error — fall through to formsubmit
       }
+    }
 
-      // Fallback when running static preview/Vite dev without /api serverless runtime
+    // Formsubmit.co fallback: works in dev + production when Resend is not configured
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+
       const fallbackRes = await fetch('https://formsubmit.co/ajax/infocapna@gmail.com', {
         method: 'POST',
         headers: {
@@ -47,22 +68,27 @@ export default function NewsletterSubscribe({
         },
         body: JSON.stringify({
           email: trimmed,
-          _subject: `New Newsletter Subscriber: ${trimmed}`,
+          name: 'Newsletter Subscriber',
           message: `Please add ${trimmed} to the Prashidhda & Associates newsletter mailing list.`,
+          _subject: `New Newsletter Subscriber: ${trimmed}`,
           _template: 'table',
         }),
+        signal: controller.signal,
       });
+      clearTimeout(timeout);
 
-      if (!fallbackRes.ok) {
-        throw new Error('Could not complete subscription right now.');
-      }
+      if (!fallbackRes.ok) throw new Error('Could not complete subscription. Please try again later.');
 
       setStatus('success');
-      setFeedback('Subscribed! Your email has been registered for future newsletters.');
+      setFeedback('Subscribed! Your email has been registered — expect our next newsletter in your inbox.');
       setEmail('');
     } catch (err) {
       setStatus('error');
-      setFeedback(err.message || 'Something went wrong. Please try again.');
+      setFeedback(
+        err?.name === 'AbortError'
+          ? 'Request timed out. Please check your connection and try again.'
+          : err.message || 'Something went wrong. Please try again.'
+      );
     }
   }
 

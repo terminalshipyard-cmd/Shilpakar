@@ -161,7 +161,7 @@ export default function Footer({ setCurrentPage, onSelectService }) {
 
         {/* Bottom Bar */}
         <div className="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-primary-container border-t border-white/10">
-          <p>© 2025 Prashidhda &amp; Associates. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} Prashidhda &amp; Associates. All Rights Reserved.</p>
 
         </div>
 

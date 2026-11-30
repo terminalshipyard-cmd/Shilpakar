@@ -33,9 +33,31 @@ export default async function handler(req, res) {
   const siteUrl = process.env.SITE_URL || 'https://www.capna.com.np';
 
   if (!apiKey || !audienceId) {
-    return res.status(503).json({
-      error:
-        'Newsletter service is not configured yet. Please set RESEND_API_KEY and RESEND_AUDIENCE_ID in environment variables.',
+    // Resend not configured yet — notify infocapna@gmail.com via FormSubmit so no subscriber is lost
+    const siteUrl = process.env.SITE_URL || 'https://www.capna.com.np';
+    try {
+      await fetch('https://formsubmit.co/ajax/infocapna@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          email: cleanEmail,
+          name: 'Newsletter Subscriber',
+          message: `Please add ${cleanEmail} to the newsletter mailing list.\n\nSite: ${siteUrl}`,
+          _subject: `New Newsletter Subscriber: ${cleanEmail}`,
+          _template: 'table',
+        }),
+      });
+    } catch {
+      // Best-effort — don't fail the user if the notification email also fails
+    }
+    return res.status(200).json({
+      ok: true,
+      fallback: true,
+      message:
+        'You are subscribed! We have noted your email and will reach out when our newsletter service is fully live.',
     });
   }
 
