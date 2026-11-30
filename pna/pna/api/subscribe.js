@@ -81,7 +81,7 @@ export default async function handler(req, res) {
     }
 
     // 2. Send welcome email with link to latest newsletter
-    await fetch('https://api.resend.com/emails', {
+    const emailRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -112,6 +112,11 @@ export default async function handler(req, res) {
         `,
       }),
     });
+
+    if (!emailRes.ok) {
+      const emailErr = await emailRes.json().catch(() => ({}));
+      throw new Error(emailErr.message || 'Subscribed, but failed to send welcome email.');
+    }
 
     return res.status(200).json({
       ok: true,
