@@ -1,5 +1,28 @@
 import { useState } from 'react';
 
+const SUBSCRIBED_STORAGE_KEY = 'pna_subscribed_emails';
+
+function loadSubscribedEmails() {
+  try {
+    const raw = localStorage.getItem(SUBSCRIBED_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((e) => typeof e === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSubscribedEmail(email) {
+  try {
+    const existing = loadSubscribedEmails();
+    if (!existing.includes(email)) {
+      localStorage.setItem(SUBSCRIBED_STORAGE_KEY, JSON.stringify([...existing, email]));
+    }
+  } catch {
+    // Ignore storage errors in restricted/private environments
+  }
+}
+
 export default function NewsletterSubscribe({
   heading = 'Stay Ahead on Nepal Tax & Regulatory Updates',
   subheading = 'Subscribe to receive our Budget & Finance Bill analyses, ICAN updates, and compliance alerts directly in your inbox.',
@@ -10,11 +33,21 @@ export default function NewsletterSubscribe({
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [feedback, setFeedback] = useState('');
+  const [subscribedEmails, setSubscribedEmails] = useState(() => loadSubscribedEmails());
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const isAlreadySubscribed = Boolean(normalizedEmail && subscribedEmails.includes(normalizedEmail));
+
+  function markSubscribed(targetEmail) {
+    saveSubscribedEmail(targetEmail);
+    setSubscribedEmails((prev) => (prev.includes(targetEmail) ? prev : [...prev, targetEmail]));
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
     const trimmed = email.trim();
-    if (!trimmed) return;
+    const cleanEmail = trimmed.toLowerCase();
+    if (!trimmed || subscribedEmails.includes(cleanEmail)) return;
 
     setStatus('loading');
     setFeedback('');
@@ -39,9 +72,9 @@ export default function NewsletterSubscribe({
         if (contentType.includes('application/json')) {
           const data = await res.json();
           if (res.ok) {
+            markSubscribed(cleanEmail);
             setStatus('success');
             setFeedback(data.message || 'Subscribed! Check your inbox for our latest newsletter.');
-            setEmail('');
             return;
           }
           // Real API error — show it, don't fall through to formsubmit
@@ -79,9 +112,9 @@ export default function NewsletterSubscribe({
 
       if (!fallbackRes.ok) throw new Error('Could not complete subscription. Please try again later.');
 
+      markSubscribed(cleanEmail);
       setStatus('success');
       setFeedback('Subscribed! Your email has been registered — expect our next newsletter in your inbox.');
-      setEmail('');
     } catch (err) {
       setStatus('error');
       setFeedback(
@@ -130,7 +163,13 @@ export default function NewsletterSubscribe({
             id="newsletter-email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (status !== 'idle') {
+                setStatus('idle');
+                setFeedback('');
+              }
+            }}
             placeholder={placeholder}
             required
             disabled={status === 'loading'}
@@ -138,14 +177,18 @@ export default function NewsletterSubscribe({
           />
           <button
             type="submit"
-            disabled={status === 'loading'}
-            className="h-14 w-full shrink-0 rounded-full bg-secondary-container hover:bg-secondary text-on-primary px-8 text-base font-semibold shadow-sm transition-[background-color,transform] hover:scale-[1.02] disabled:opacity-70 disabled:cursor-not-allowed sm:w-auto sm:shadow-none cursor-pointer"
+            disabled={status === 'loading' || isAlreadySubscribed}
+            className="h-14 w-full shrink-0 rounded-full bg-secondary-container hover:bg-secondary text-on-primary px-8 text-base font-semibold shadow-sm transition-[background-color,transform] hover:scale-[1.02] disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100 sm:w-auto sm:shadow-none cursor-pointer"
           >
-            {status === 'loading' ? 'Subscribing...' : buttonText}
+            {status === 'loading'
+              ? 'Subscribing...'
+              : isAlreadySubscribed
+                ? 'Subscribed'
+                : buttonText}
           </button>
         </form>
 
-        {feedback && (
+        {(feedback || isAlreadySubscribed) && (
           <p
             role="status"
             className={`mb-2 text-sm font-medium px-4 py-2 rounded-full ${
@@ -154,7 +197,7 @@ export default function NewsletterSubscribe({
                 : 'bg-emerald-500/20 text-emerald-100 border border-emerald-300/30'
             }`}
           >
-            {feedback}
+            {feedback || 'This email is already subscribed to our newsletter.'}
           </p>
         )}
 

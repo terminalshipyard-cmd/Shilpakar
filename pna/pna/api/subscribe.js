@@ -62,6 +62,28 @@ export default async function handler(req, res) {
   }
 
   try {
+    // 0. Check if already subscribed in Resend Audience
+    const existingRes = await fetch(
+      `https://api.resend.com/audiences/${audienceId}/contacts/${encodeURIComponent(cleanEmail)}`,
+      {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
+      }
+    );
+
+    if (existingRes.ok) {
+      const existingContact = await existingRes.json().catch(() => null);
+      if (existingContact && existingContact.unsubscribed === false) {
+        return res.status(200).json({
+          ok: true,
+          alreadySubscribed: true,
+          message: 'This email is already subscribed to our newsletter.',
+        });
+      }
+    }
+
     // 1. Add contact to Resend Audience
     const contactRes = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
       method: 'POST',
