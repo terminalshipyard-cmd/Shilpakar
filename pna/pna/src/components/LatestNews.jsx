@@ -122,12 +122,9 @@ function NewsRow({ item }) {
 
       {/* Text Content */}
       <div className="flex flex-col justify-center flex-1">
-        <h3 className="font-headline-lg text-[28px] lg:text-[34px] font-medium text-[#0284c7] group-hover:text-primary transition-colors leading-tight mb-space-xs">
+        <h3 className="font-headline-lg text-[28px] lg:text-[34px] font-medium text-[#0284c7] group-hover:text-primary transition-colors leading-tight mb-space-sm">
           {item.title}
         </h3>
-        <p className="font-body-lg text-body-lg text-on-surface-variant mb-space-sm">
-          {item.description}
-        </p>
         <div className="flex flex-wrap items-center gap-space-md text-body-sm text-on-surface-variant">
           <span className="flex items-center gap-1 font-medium">
             <span className="material-symbols-outlined text-[16px] text-secondary">calendar_today</span>

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import logo from '../assets/logo.png';
 import { servicesData } from '../data/servicesData';
-import ThreeButton from './ThreeButton';
 
 const aboutDropdown = [
   'Firm Profile',
@@ -183,15 +182,14 @@ export default function Header({ currentPage = 'home', setCurrentPage, onSelectS
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <ThreeButton
-            variant="primary"
+          <a
             className="hidden sm:inline-flex items-center gap-2 bg-secondary-container text-on-primary font-title-md text-sm font-semibold px-4 py-2.5 rounded-xl btn-3d-primary hover:bg-secondary cursor-pointer"
             href="/contact"
             onClick={(e) => handleNavClick(e, 'contact')}
           >
             <span className="leading-none">Contact Us</span>
             <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-          </ThreeButton>
+          </a>
 
           {/* Mobile menu button */}
           <button

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import ThreeButton from './ThreeButton';
 
 const stats = [
   {
@@ -71,9 +70,9 @@ export default function Hero({ setCurrentPage }) {
               <span className="sr-only">Prashidhda &amp; Associates — Chartered Accountants: </span>
               Trustworthy.<br />
               Experienced.<br />
-              <span className="italic font-serif font-medium text-secondary relative inline-block">
+              <span className="italic font-serif font-medium text-primary-container relative inline-block">
                 Professional.
-                <span className="absolute left-0 -bottom-1.5 w-full h-[3px] bg-secondary-container/85 rounded-full" />
+                <span className="absolute left-0 -bottom-1.5 w-full h-[3px] bg-primary-container/85 rounded-full" />
               </span>
             </h1>
 
@@ -84,8 +83,7 @@ export default function Hero({ setCurrentPage }) {
 
             {/* Pill CTA Buttons */}
             <div className="hero-stagger-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <ThreeButton
-                variant="primary"
+              <a
                 className="inline-flex items-center justify-center gap-2 rounded-full px-8 h-12 bg-secondary-container text-on-primary text-sm md:text-base font-medium shadow-[0_0_0_1px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_-4px_rgba(253,147,63,0.45)] hover:bg-secondary transition-[background-color,transform,box-shadow] group cursor-pointer"
                 href="/contact"
                 onClick={(e) => {
@@ -99,9 +97,8 @@ export default function Hero({ setCurrentPage }) {
                 <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">
                   arrow_forward
                 </span>
-              </ThreeButton>
-              <ThreeButton
-                variant="glass"
+              </a>
+              <a
                 className="inline-flex items-center justify-center gap-2 rounded-full px-8 h-12 btn-3d-glass text-primary text-sm md:text-base font-medium cursor-pointer"
                 href="/services"
                 onClick={(e) => {
@@ -113,7 +110,7 @@ export default function Hero({ setCurrentPage }) {
               >
                 <span>View Services</span>
                 <span className="material-symbols-outlined text-[18px]">expand_more</span>
-              </ThreeButton>
+              </a>
             </div>
           </div>
 
