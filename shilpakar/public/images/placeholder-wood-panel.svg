@@ -1,0 +1,29 @@
+<!-- PLACEHOLDER: Replace with real transparent cut-out photo of a carved walnut panel -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" fill="none" role="img" aria-label="Placeholder illustration of a carved walnut architectural panel">
+  <defs>
+    <linearGradient id="walnutBase" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#9E7B56" />
+      <stop offset="50%" stop-color="#765638" />
+      <stop offset="100%" stop-color="#4E3824" />
+    </linearGradient>
+    <linearGradient id="walnutCarve" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8936C" />
+      <stop offset="100%" stop-color="#61442B" />
+    </linearGradient>
+  </defs>
+  <!-- Carved architectural timber frame -->
+  <rect x="86" y="42" width="208" height="404" rx="4" fill="url(#walnutBase)" stroke="#3D2B1B" stroke-width="2" />
+  <rect x="102" y="58" width="176" height="372" rx="2" stroke="#B8936C" stroke-width="1.5" stroke-opacity="0.7" />
+  <!-- Recessed lattice & geometric lotus medallion -->
+  <rect x="116" y="74" width="148" height="148" fill="#5A4028" stroke="#A6825D" stroke-width="1.2" />
+  <circle cx="190" cy="148" r="52" stroke="url(#walnutCarve)" stroke-width="3" />
+  <polygon points="190,104 234,148 190,192 146,148" stroke="#C49E76" stroke-width="2" fill="#765638" fill-opacity="0.6" />
+  <circle cx="190" cy="148" r="18" fill="url(#walnutCarve)" />
+  <circle cx="190" cy="148" r="6" fill="#3D2B1B" />
+  <!-- Lower vertical fluted relief panel -->
+  <rect x="116" y="240" width="148" height="174" fill="#5A4028" stroke="#A6825D" stroke-width="1.2" />
+  <path d="M138 258 V396 M164 258 V396 M190 258 V396 M216 258 V396 M242 258 V396" stroke="#9E7B56" stroke-width="3" stroke-linecap="round" stroke-opacity="0.75" />
+  <!-- Placeholder caption pill -->
+  <rect x="114" y="418" width="152" height="22" rx="11" fill="#FAF6F0" fill-opacity="0.92" />
+  <text x="190" y="433" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#615E56">Placeholder: Carved Walnut</text>
+</svg>
