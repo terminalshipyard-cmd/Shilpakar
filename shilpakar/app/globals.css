@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ede5d8;
+    color: #2b2927;
+  }
+
+  :focus-visible {
+    outline: 2px solid #a8492e;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 26s linear infinite;
+  will-change: transform;
+}
+
+.ticker-container:hover .animate-ticker,
+.ticker-container:focus-within .animate-ticker {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ticker {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    column-gap: 1rem;
+    white-space: normal;
+  }
+
+  .ticker-duplicate {
+    display: none;
+  }
+}

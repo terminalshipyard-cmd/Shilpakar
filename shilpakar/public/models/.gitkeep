@@ -1,0 +1,2 @@
+# Place optional compressed .glb models here (e.g., manjushri.glb, <= 5 MB).
+# Run-time detection is handled via build/server-time config so missing models never trigger 404 errors.

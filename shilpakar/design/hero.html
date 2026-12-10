@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shilpakar — Contemporary Nepali Craft (Sculptural Hero)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F6F0E6',
+        'charcoal': '#2B2927',
+        'terracotta': '#A8492E',
+        'muted-brass': '#B08D57',
+        'natural-wood': '#8B6B4A',
+        'surface': '#F6F0E6',
+        'surface-container-low': '#FAF6F0',
+        'surface-container': '#EDE5D8',
+        'surface-container-high': '#E4DACB',
+        'on-surface': '#2B2927',
+        'on-surface-muted': '#615E56',
+        'primary': '#A8492E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#8E3B23',
+        'secondary': '#8B6B4A',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#B08D57',
+        'on-tertiary': '#1D1B16',
+        'outline': '#B08D57',
+        'outline-variant': '#CBC6BC',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 26s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-container text-on-surface font-body antialiased flex items-center justify-center p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Rounded Device-Style Frame (16:10 Hero Stage) -->
+  <div class="relative w-full max-w-[1248px] min-h-[768px] rounded-md border border-outline/50 overflow-hidden flex flex-col justify-between" style="background: radial-gradient(circle at 52% 48%, #FAF6F0 28%, #F6F0E6 70%, #EDE5D8 100%);">
+    <!-- Subtle Film-Grain Texture Overlay -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.04] z-40" aria-hidden="true">
+      <filter id="ivory-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#ivory-grain)"></rect>
+    </svg>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-20 w-full border-b border-outline/40 grid grid-cols-12 items-center">
+      <!-- Left: Simple Geometric Shilpakar Logo Mark -->
+      <div class="col-span-3 px-8 py-4 flex items-center gap-3">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" stroke="#B08D57" stroke-width="1.25"></rect>
+          <polygon points="14,5 23,14 14,23 5,14" stroke="#A8492E" stroke-width="1.25"></polygon>
+          <circle cx="14" cy="14" r="2.2" fill="#2B2927"></circle>
+        </svg>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface uppercase">Shilpakar</span>
+      </div>
+
+      <!-- Center: Nav Links -->
+      <nav aria-label="Primary navigation" class="col-span-7 flex items-center justify-center gap-10">
+        <a href="../catalogue-desktop/CatalogueDesktop.html" class="font-label text-label-lg uppercase tracking-widest text-on-surface border-b border-primary pb-0.5">
+          <span data-design-text-token="label-lg">Catalogue</span>
+        </a>
+        <a href="#commissions" class="font-label text-label-md uppercase tracking-widest text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Commissions</span>
+        </a>
+        <a href="#process" class="font-label text-label-md uppercase tracking-widest text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Our Process</span>
+        </a>
+        <a href="#about" class="font-label text-label-md uppercase tracking-widest text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md">About</span>
+        </a>
+      </nav>
+
+      <!-- Far Right: Square Menu Block on Secondary Wood/Ivory Panel -->
+      <div class="col-span-2 flex justify-end">
+        <button type="button" aria-label="Open menu" class="w-16 h-16 bg-surface-container-high border-l border-outline/40 flex items-center justify-center text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Hero Stage -->
+    <main class="relative z-10 flex-1 grid grid-cols-12 items-center px-8 pt-6 pb-0 overflow-hidden">
+      <!-- Left Side: Headline with Ghost Echo, Play Control, Description, CTAs -->
+      <div class="col-span-6 flex flex-col gap-5 pb-10 pr-4">
+        <!-- Headline with Offset Ghost Echo -->
+        <h1 class="relative flex flex-col gap-1">
+          <span class="relative inline-block">
+            <span aria-hidden="true" class="font-display text-display-lg text-on-surface/5 absolute -top-2 -left-2 select-none pointer-events-none">Contemporary Nepali Craft,</span>
+            <span data-design-text-token="display-lg" class="relative font-display text-display-lg text-on-surface">Contemporary Nepali Craft,</span>
+          </span>
+          <span class="relative inline-block">
+            <span aria-hidden="true" class="font-display text-display-lg text-on-surface/5 absolute -top-2 -left-2 select-none pointer-events-none">Made with Care</span>
+            <span data-design-text-token="display-lg" class="relative font-display text-display-lg text-on-surface">Made with <span class="text-primary">Care</span></span>
+          </span>
+        </h1>
+
+        <!-- Round Terracotta Play Button -->
+        <div class="flex items-center gap-3.5 pt-1">
+          <button type="button" aria-label="Watch the carving" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center transition-transform duration-state-change hover:scale-105 hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </button>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-on-surface">Watch the carving</span>
+        </div>
+
+        <!-- Info Line -->
+        <p data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface-muted pt-1">Hand-carved in Nepal · Inspected before export</p>
+
+        <!-- Two-Line Description -->
+        <p id="slide-description" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">Contemporary stone sculpture carved by independent Kathmandu Valley workshops, finished by hand for international residences and galleries.</p>
+
+        <!-- Actions: Terracotta-to-Wood Gradient Button + Quiet Outline Button -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="../catalogue-desktop/CatalogueDesktop.html" class="inline-flex items-center px-6 py-3 rounded-sm text-on-primary font-label text-label-lg uppercase tracking-widest transition-opacity duration-state-change hover:opacity-90" style="background: linear-gradient(90deg, #A8492E 0%, #8B6B4A 100%);">
+            <span data-design-text-token="label-lg">BROWSE THE CATALOGUE</span>
+          </a>
+          <a href="#commissions" class="inline-flex items-center px-5 py-3 rounded-sm border border-outline text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Request a Commission</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Side: Notched Terracotta/Brass Circle + Cut-Out Sculpture + Geometric Accents -->
+      <div class="col-span-5 relative h-full flex items-end justify-center self-stretch">
+        <!-- Notched Circle (270° arc, top-right quarter cut out) -->
+        <svg id="notched-circle" class="w-[410px] h-[410px] mb-12" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandCircleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop id="grad-stop-1" offset="0%" stop-color="#B08D57"></stop>
+              <stop id="grad-stop-2" offset="100%" stop-color="#A8492E"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M 200 200 L 200 20 A 180 180 0 1 0 380 200 Z" fill="url(#brandCircleGrad)" opacity="0.72"></path>
+          <path d="M 200 200 L 200 20 A 180 180 0 1 0 380 200 Z" stroke="#B08D57" stroke-width="1" opacity="0.8"></path>
+        </svg>
+
+        <!-- Small Geometric Accents: Curved Brass Line, Dot, Small Triangle -->
+        <svg class="absolute top-12 right-6 w-28 h-28 pointer-events-none" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M 15 85 Q 50 15 105 35" stroke="#B08D57" stroke-width="1.2"></path>
+          <circle cx="96" cy="70" r="4" fill="#A8492E"></circle>
+          <polygon points="32,20 42,36 22,36" stroke="#8B6B4A" stroke-width="1.2"></polygon>
+        </svg>
+
+        <!-- Cut-Out Sculpture Breaking Top of Circle & Cropped at Bottom Strip -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[380px] flex justify-center items-end pointer-events-none">
+          <img id="hero-sculpture-img" src="https://lh3.googleusercontent.com/aida/ALJJyrACEBXdb8DALkDOs5SPm5Fgmcpg5TVOuBA0bWrlJSis-V4QKeb4U7FWoBX0y6icZN2jKEzXep1-ZZzGnvPYJ5MTlnKpWI_yuvgoOwYKxl9CvVCpCW3EwdKPVzOhbQVyEqhjyYo0ffcHq8I9DFcukFwvJfz5Wyw3B3dWv42w9A83804Y_U41DmJQw-o_DdKegsi2BcqEjf8GR6zV3aZ_GhXGDMzRHoVRa7P2frZUhxlD7OmRW7pYreGiBWiFjwnq525mJQ" alt="Hand-cast gilt-bronze Manjushri sculpture with turquoise and coral inlay" class="w-[370px] h-[470px] object-contain object-bottom">
+        </div>
+
+        <!-- Small Chip: Drag to rotate in 3D -->
+        <button type="button" class="absolute bottom-8 left-2 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline/60 text-on-surface hover:border-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">360</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Drag to rotate in 3D</span>
+        </button>
+      </div>
+
+      <!-- Right Edge: Vertical Dot Pagination (Stonework, Woodcarving, Copperwork) -->
+      <div class="col-span-1 flex flex-col items-end justify-center gap-4 pr-2" role="tablist" aria-label="Featured craft disciplines">
+        <button type="button" data-slide="0" onclick="selectSlide(0)" aria-label="Stonework" aria-selected="true" class="group flex items-center gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Stone</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-outline ring-offset-2 ring-offset-surface"></span>
+        </button>
+        <button type="button" data-slide="1" onclick="selectSlide(1)" aria-label="Woodcarving" aria-selected="false" class="group flex items-center gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted group-hover:text-on-surface">Wood</span>
+          <span class="w-2 h-2 rounded-full bg-on-surface-muted/50 group-hover:bg-on-surface"></span>
+        </button>
+        <button type="button" data-slide="2" onclick="selectSlide(2)" aria-label="Copperwork" aria-selected="false" class="group flex items-center gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted group-hover:text-on-surface">Copper</span>
+          <span class="w-2 h-2 rounded-full bg-on-surface-muted/50 group-hover:bg-on-surface"></span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Strip: Social Icons, Workshop Updates Ticker, ALL UPDATES, Sample Note -->
+    <footer class="relative z-20 w-full bg-surface-container border-t border-outline/50 px-8 py-3.5 grid grid-cols-12 items-center gap-4">
+      <!-- Left: Social Icons (Instagram, Facebook) -->
+      <div class="col-span-3 flex items-center gap-4">
+        <a href="#instagram" aria-label="Shilpakar Instagram" class="text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+        <a href="#facebook" aria-label="Shilpakar Facebook" class="text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pl-2">Sample content for design preview</span>
+      </div>
+
+      <!-- Middle: Scrolling Ticker of Workshop Updates -->
+      <div class="col-span-7 overflow-hidden border-x border-outline/40 px-4">
+        <div class="animate-ticker gap-10 whitespace-nowrap">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Sample update: stone lion, carving in progress</span>
+          <span class="text-outline" aria-hidden="true">·</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sample update: walnut panel, awaiting inspection</span>
+          <span class="text-outline" aria-hidden="true">·</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Sample update: stone lion, carving in progress</span>
+          <span class="text-outline" aria-hidden="true">·</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sample update: walnut panel, awaiting inspection</span>
+        </div>
+      </div>
+
+      <!-- Right: ALL UPDATES Button -->
+      <div class="col-span-2 flex justify-end">
+        <button type="button" class="px-4 py-1.5 rounded-xs border border-outline text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest">ALL UPDATES</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="1247f58405808900===../../images/sculpture_manjushri_hero.png|||e2053654b1b34035===../../images/sculpture_wood_ivory.jpg|||ff4fecb3ae7869bd===../../images/sculpture_copper_ivory.jpg">
+    const slides = [
+      {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrACEBXdb8DALkDOs5SPm5Fgmcpg5TVOuBA0bWrlJSis-V4QKeb4U7FWoBX0y6icZN2jKEzXep1-ZZzGnvPYJ5MTlnKpWI_yuvgoOwYKxl9CvVCpCW3EwdKPVzOhbQVyEqhjyYo0ffcHq8I9DFcukFwvJfz5Wyw3B3dWv42w9A83804Y_U41DmJQw-o_DdKegsi2BcqEjf8GR6zV3aZ_GhXGDMzRHoVRa7P2frZUhxlD7OmRW7pYreGiBWiFjwnq525mJQ',
+        alt: 'Hand-cast gilt-bronze Manjushri sculpture with turquoise and coral inlay',
+        desc: 'Contemporary stone sculpture carved by independent Kathmandu Valley workshops, finished by hand for international residences and galleries.',
+        stop1: '#B08D57',
+        stop2: '#A8492E'
+      },
+      {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBcLYR1XJz4zhiS5nSt50-Kr7m6BGaRJixbmLyAcO7i5RrCvKMnztRjKSSxhugGBQ3sVFCoTHDL-ykqGPQitLS4niaGnumLots1q7FTi75VBWr7Ofax-bn79HAUaaU1KJmGqLOA2vqVtWq_MCt0m8ezRkn3Itm35KrmlvLOSTf44hIgqhoPCjDjenIAfgHuGQol96NcDCSKT3lxFlED8Yt-tCwufmMSeK3msVtDp9f4ku3ZP6f22EBnefHmNuwZ',
+        alt: 'Contemporary hand-carved Nepali sal wood sculptural column',
+        desc: 'Architectural woodcarving shaped from seasoned sal and walnut by independent Bhaktapur workshops, inspected in Nepal prior to crating.',
+        stop1: '#8B6B4A',
+        stop2: '#B08D57'
+      },
+      {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBthT3pKmrGZLLN_QhB6MDUXi8_acP9JhlUmn6_2tuawph9QN21zYQXsjL7_0kPq-fR5GBQomhVr2EWST0Ut0X7I-hMyivg6GVT-jyvR5q7E17E1eWBGHlrpd8iLDQp1cATD2vy2yTQ5wwNTC_CXHawTrV4fAP-zw-qFzoVxciOJwZWCauhOktF9aJxEg-XnrUWdl7ggvz9x2e3p_T1lf1gDyI9ALedjgvfoJBsz98mmY2fc_vBXDIyIScCBC3kfJ4',
+        alt: 'Contemporary hand-raised hammered Nepali copper amphora',
+        desc: 'Hand-raised copperwork hammered over wooden stakes in Patan, bringing warm metallic tone to private collections and hospitality spaces.',
+        stop1: '#A8492E',
+        stop2: '#8B6B4A'
+      }
+    ];
+
+    function selectSlide(idx) {
+      const s = slides[idx];
+      if (!s) return;
+      const img = document.getElementById('hero-sculpture-img');
+      const desc = document.getElementById('slide-description');
+      const stop1 = document.getElementById('grad-stop-1');
+      const stop2 = document.getElementById('grad-stop-2');
+      if (img) { img.src = s.img; img.alt = s.alt; }
+      if (desc) desc.textContent = s.desc;
+      if (stop1) stop1.setAttribute('stop-color', s.stop1);
+      if (stop2) stop2.setAttribute('stop-color', s.stop2);
+
+      document.querySelectorAll('[data-slide]').forEach((btn, i) => {
+        const dot = btn.querySelector('span:last-child');
+        const label = btn.querySelector('span:first-child');
+        if (i === idx) {
+          btn.setAttribute('aria-selected', 'true');
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-outline ring-offset-2 ring-offset-surface';
+          label.className = 'font-label text-label-md text-on-surface';
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          dot.className = 'w-2 h-2 rounded-full bg-on-surface-muted/50 group-hover:bg-on-surface';
+          label.className = 'font-label text-label-md text-on-surface-muted group-hover:text-on-surface';
+        }
+      });
+    }
+  </script>
+
+
+
+</body></html>
