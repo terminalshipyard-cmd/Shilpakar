@@ -1,0 +1,18 @@
+<!-- PLACEHOLDER: Replace with studio photograph of a repousse brass mandala -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" fill="none" role="img" aria-label="Placeholder illustration of a repousse brass wall mandala">
+  <defs>
+    <radialGradient id="brassDisc" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#D6B57A" />
+      <stop offset="60%" stop-color="#B08D57" />
+      <stop offset="100%" stop-color="#765B33" />
+    </radialGradient>
+  </defs>
+  <circle cx="190" cy="228" r="136" fill="url(#brassDisc)" stroke="#5E4625" stroke-width="2" />
+  <circle cx="190" cy="228" r="114" stroke="#FAF6F0" stroke-opacity="0.45" stroke-width="1.5" />
+  <circle cx="190" cy="228" r="84" stroke="#5E4625" stroke-width="1.5" stroke-dasharray="6 4" />
+  <polygon points="190,144 274,228 190,312 106,228" stroke="#FAF6F0" stroke-opacity="0.65" stroke-width="1.5" fill="#8B6B4A" fill-opacity="0.28" />
+  <rect x="138" y="176" width="104" height="104" stroke="#FAF6F0" stroke-opacity="0.55" stroke-width="1.5" />
+  <circle cx="190" cy="228" r="24" fill="#A8492E" stroke="#FAF6F0" stroke-opacity="0.7" stroke-width="1.5" />
+  <rect x="108" y="428" width="164" height="24" rx="12" fill="#FAF6F0" fill-opacity="0.92" />
+  <text x="190" y="444" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#615E56">Placeholder: Brass Relief</text>
+</svg>

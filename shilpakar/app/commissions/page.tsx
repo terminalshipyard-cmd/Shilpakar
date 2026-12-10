@@ -1,52 +1,77 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import { PageShell } from '@/components/layout/PageShell';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
+import { FORMS_COPY } from '@/data/site';
+import { TimelineSteps } from '@/components/ui/TimelineSteps';
+import { MaterialPreviewPanel } from '@/components/commissions/MaterialPreviewPanel';
+import { CommissionForm } from '@/components/forms/CommissionForm';
 
 export const metadata: Metadata = {
   title: 'Commissions — Shilpakar',
   description:
-    'Bespoke craft commissions and studio process — coming soon.',
+    'Commission a bespoke stone, woodcarving, or copperwork piece directly with independent workshops in Nepal.',
+  openGraph: {
+    title: 'Commissions — Shilpakar',
+    description:
+      'Submit dimensions, material preferences, and reference sketches for a written bespoke craft quote.',
+  },
 };
 
-export default function CommissionsPage() {
+interface CommissionsPageProps {
+  searchParams?: { piece?: string };
+}
+
+export default function CommissionsPage({ searchParams }: CommissionsPageProps) {
+  const initialPieceSlug = searchParams?.piece?.trim() ?? '';
+  const fullTitle = `${FORMS_COPY.commission.titlePrefix}${FORMS_COPY.commission.titleAccent}`;
+
   return (
-    <PageShell framed>
-      <Header />
-      <main
-        id="main-content"
-        className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-12 py-12 max-w-2xl"
-      >
-        <p className="font-label text-label-md uppercase tracking-widest text-primary mb-3">
-          Enquiry &amp; Bespoke Work
-        </p>
-        <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface">
-          Commissions
-        </h1>
-        <p className="font-display text-headline-md text-on-surface-muted mt-3">
-          Coming soon
-        </p>
-        <p
-          id="process"
-          className="font-body text-body-md text-on-surface-muted mt-5 max-w-xl"
+    <main
+      id="main-content"
+      className="relative z-10 flex-1 px-4 sm:px-8 py-8 sm:py-10 grid grid-cols-12 gap-8 lg:gap-10 items-start"
+    >
+        {/* Left Column: Heading, Intro, 4-Step Timeline & Material Preview */}
+        <section
+          className="col-span-12 lg:col-span-5 flex flex-col gap-7"
+          aria-label="Commission overview and process"
         >
-          Made-to-order commissions are scoped individually with workshops in
-          Nepal, from initial drawings and material selection through crating
-          and international dispatch.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-sm border border-outline text-on-surface hover:bg-surface-container transition-colors duration-state-change font-label text-label-lg"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            Back to Showroom
-          </Link>
-        </div>
-      </main>
-      <Footer />
-    </PageShell>
+          <div className="flex flex-col gap-3">
+            <span className="font-label text-label-md uppercase tracking-widest text-primary">
+              {FORMS_COPY.commission.eyebrow}
+            </span>
+            <h1 className="relative inline-block">
+              <span
+                aria-hidden="true"
+                className="font-display text-display-lg-mobile md:text-display-lg text-on-surface/5 absolute -top-1.5 -left-1.5 sm:-top-2 sm:-left-2 select-none pointer-events-none"
+              >
+                {fullTitle}
+              </span>
+              <span className="relative font-display text-display-lg-mobile md:text-display-lg text-on-surface">
+                {FORMS_COPY.commission.titlePrefix}
+                <span className="text-primary">{FORMS_COPY.commission.titleAccent}</span>
+              </span>
+            </h1>
+            <p className="font-body text-body-md sm:text-body-lg text-on-surface-muted text-pretty">
+              {FORMS_COPY.commission.intro}
+            </p>
+          </div>
+
+          <TimelineSteps
+            id="process"
+            heading={FORMS_COPY.commission.stepsHeading}
+            steps={FORMS_COPY.commission.steps}
+          />
+
+          <MaterialPreviewPanel />
+        </section>
+
+        {/* Right Column: Commission Brief Form */}
+        <section
+          className="col-span-12 lg:col-span-7"
+          aria-label="Commission request form"
+        >
+          <div className="rounded-sm border border-outline/50 bg-surface-container-low/90 p-5 sm:p-7">
+            <CommissionForm initialPieceSlug={initialPieceSlug} />
+          </div>
+        </section>
+    </main>
   );
 }

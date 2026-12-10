@@ -9,16 +9,14 @@ import { HERO_COPY } from '@/data/site';
 import type { ResolvedSlide } from '@/lib/assets';
 import { useFocusTrap } from '@/lib/useFocusTrap';
 import { GhostHeading } from './GhostHeading';
-import { NotchedCircle } from './NotchedCircle';
 import { GeometricAccents } from './GeometricAccents';
 import { HeroSlides } from './HeroSlides';
 import { TiltImage } from '../viewer/TiltImage';
 
 // Lazy-load Three.js / React Three Fiber only when user activates the 3D viewer on a slide with a .glb model.
-const DynamicSculptureViewer = dynamic(
-  () => import('../viewer/SculptureViewer'),
-  { ssr: false },
-);
+const DynamicSculptureViewer = dynamic(() => import('../viewer/SculptureViewer'), {
+  ssr: false,
+});
 
 interface HeroProps {
   slides: ResolvedSlide[];
@@ -124,12 +122,18 @@ export function Hero({ slides }: HeroProps) {
 
   const stillPhotoFallback = (
     <TiltImage
-      slide={activeSlide}
-      isFirstSlide={activeIndex === 0}
+      itemKey={activeSlide.id}
+      src={activeSlide.resolvedImagePath}
+      alt={activeSlide.alt}
+      width={activeSlide.imageWidth}
+      height={activeSlide.imageHeight}
+      isTransparentCutout={activeSlide.isTransparentCutout}
+      priority={activeIndex === 0}
       tiltX={tilt.x}
       tiltY={tilt.y}
       isTiltActive={isTiltEnabled}
       reducedMotion={prefersReducedMotion}
+      sizeVariant="hero"
     />
   );
 
@@ -186,9 +190,7 @@ export function Hero({ slides }: HeroProps) {
                 initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-                transition={
-                  prefersReducedMotion ? { duration: 0 } : { duration: 0.22 }
-                }
+                transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.22 }}
                 className="font-body text-body-md text-on-surface-muted text-pretty"
               >
                 {activeSlide.description}
@@ -202,7 +204,7 @@ export function Hero({ slides }: HeroProps) {
               href={HERO_COPY.primaryCtaHref}
               className="inline-flex items-center justify-center px-6 py-3 rounded-sm text-on-primary font-label text-label-lg uppercase tracking-widest transition-opacity duration-state-change hover:opacity-90"
               style={{
-                background: 'linear-gradient(90deg, #A8492E 0%, #8B6B4A 100%)',
+                background: 'var(--gradient-cta)',
               }}
             >
               {HERO_COPY.primaryCtaLabel}
@@ -216,21 +218,13 @@ export function Hero({ slides }: HeroProps) {
           </div>
         </div>
 
-        {/* Center/Right: Notched Circle + Cut-Out Sculpture / Lazy 3D Viewer + Accents */}
+        {/* Center/Right: Cut-Out Sculpture / Lazy 3D Viewer + Accents */}
         <div
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           className="col-span-12 lg:col-span-5 relative flex flex-col items-center justify-end self-stretch"
         >
           <div className="relative w-full flex items-end justify-center min-h-[330px] sm:min-h-[410px] lg:min-h-[500px]">
-            <NotchedCircle
-              gradientFrom={activeSlide.gradientFrom}
-              gradientTo={activeSlide.gradientTo}
-              parallaxX={isTiltEnabled && !is3DMode ? -tilt.x * 8 : 0}
-              parallaxY={isTiltEnabled && !is3DMode ? -tilt.y * 6 : 0}
-              reducedMotion={prefersReducedMotion}
-            />
-
             <GeometricAccents />
 
             {/* Sculpture Stage: Always shows still photo first; 3D R3F Canvas lazy-loaded only on chip activation when .glb exists */}

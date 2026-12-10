@@ -1,0 +1,16 @@
+<!-- PLACEHOLDER: Replace with studio photograph of a carved stone plinth -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" fill="none" role="img" aria-label="Placeholder illustration of a honed architectural stone plinth">
+  <defs>
+    <linearGradient id="plinthFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8C877E" />
+      <stop offset="100%" stop-color="#57534C" />
+    </linearGradient>
+  </defs>
+  <rect x="88" y="108" width="204" height="24" rx="2" fill="#9E9990" stroke="#45423C" stroke-width="1.5" />
+  <rect x="104" y="132" width="172" height="226" fill="url(#plinthFace)" stroke="#45423C" stroke-width="1.5" />
+  <rect x="122" y="152" width="136" height="186" stroke="#CBC6BC" stroke-opacity="0.5" stroke-width="1.2" />
+  <path d="M122 245 H258" stroke="#CBC6BC" stroke-opacity="0.4" stroke-width="1" />
+  <rect x="88" y="358" width="204" height="32" rx="2" fill="#635F57" stroke="#45423C" stroke-width="1.5" />
+  <rect x="108" y="428" width="164" height="24" rx="12" fill="#FAF6F0" fill-opacity="0.92" />
+  <text x="190" y="444" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#615E56">Placeholder: Stone Plinth</text>
+</svg>

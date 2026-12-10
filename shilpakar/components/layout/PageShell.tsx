@@ -16,24 +16,33 @@ export function PageShell({ children, framed = true }: PageShellProps) {
           : 'max-w-full',
       ].join(' ')}
       style={{
-        background:
-          'radial-gradient(circle at 52% 48%, #FAF6F0 28%, #F6F0E6 70%, #EDE5D8 100%)',
+        background: 'var(--gradient-stage)',
       }}
     >
-      {/* Subtle Film-Grain Texture Overlay */}
+      {/* Tiled Film-Grain Overlay (128x128 pattern avoids full-page CPU filter rasterization) */}
       <svg
         className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.04] z-40"
         aria-hidden="true"
       >
-        <filter id="ivory-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.8"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#ivory-grain)" />
+        <defs>
+          <filter id="ivory-grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.8"
+              numOctaves="2"
+              stitchTiles="stitch"
+            />
+          </filter>
+          <pattern
+            id="ivory-grain-tile"
+            width="128"
+            height="128"
+            patternUnits="userSpaceOnUse"
+          >
+            <rect width="128" height="128" filter="url(#ivory-grain)" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#ivory-grain-tile)" />
       </svg>
       {children}
     </div>

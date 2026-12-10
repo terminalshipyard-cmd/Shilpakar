@@ -60,9 +60,13 @@ export function Header() {
           className="hidden md:flex md:col-span-7 items-center justify-center gap-6 lg:gap-10"
         >
           {NAV_ITEMS.map((item, idx) => {
-            const isActive =
-              pathname === item.href ||
-              (pathname === '/' && idx === 0);
+            const baseHref = item.href.split('#')[0];
+            const isHashOnly = item.href.includes('#');
+            const isActive = isHashOnly
+              ? false
+              : pathname === baseHref ||
+                (baseHref !== '/' && pathname.startsWith(`${baseHref}/`)) ||
+                (pathname === '/' && idx === 0);
 
             return (
               <Link

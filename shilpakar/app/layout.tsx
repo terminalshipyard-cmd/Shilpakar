@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 import { SITE_METADATA } from '@/data/site';
+import { PageShell } from '@/components/layout/PageShell';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
 import './globals.css';
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -19,6 +22,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://shilpakar.example'),
   title: SITE_METADATA.title,
   description: SITE_METADATA.description,
   openGraph: {
@@ -41,10 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${cormorantGaramond.variable} ${inter.variable}`}
-    >
+    <html lang="en" className={`${cormorantGaramond.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-surface-container text-on-surface font-body antialiased flex flex-col items-center justify-center sm:p-4">
         <a
           href="#main-content"
@@ -52,7 +53,11 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {children}
+        <PageShell framed>
+          <Header />
+          {children}
+          <Footer />
+        </PageShell>
       </body>
     </html>
   );

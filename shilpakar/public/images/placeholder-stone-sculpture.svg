@@ -1,0 +1,33 @@
+<!-- PLACEHOLDER: Replace with studio photograph of a carved stone sculpture -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" fill="none" role="img" aria-label="Placeholder illustration of a carved stone sculpture">
+  <defs>
+    <linearGradient id="stoneMain" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#9A958C" />
+      <stop offset="55%" stop-color="#6E6A63" />
+      <stop offset="100%" stop-color="#48453F" />
+    </linearGradient>
+    <linearGradient id="stoneHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BDB7AD" />
+      <stop offset="100%" stop-color="#767169" />
+    </linearGradient>
+  </defs>
+  <!-- Carved pedestal -->
+  <rect x="94" y="366" width="192" height="44" rx="3" fill="#5A5650" stroke="#3B3834" stroke-width="1.5" />
+  <rect x="110" y="346" width="160" height="22" rx="2" fill="#77726A" />
+  <!-- Seated guardian silhouette -->
+  <path d="M132 346 L142 232 C144 196 164 176 190 176 C216 176 236 196 238 232 L248 346 Z" fill="url(#stoneMain)" />
+  <!-- Chest & mane collar -->
+  <ellipse cx="190" cy="186" rx="52" ry="38" fill="url(#stoneHighlight)" />
+  <circle cx="190" cy="134" r="40" fill="url(#stoneMain)" />
+  <!-- Sculpted facial planes -->
+  <path d="M168 124 Q190 108 212 124 Q208 156 190 162 Q172 156 168 124 Z" fill="#8A857C" />
+  <circle cx="177" cy="128" r="4" fill="#3B3834" />
+  <circle cx="203" cy="128" r="4" fill="#3B3834" />
+  <path d="M178 148 Q190 156 202 148" stroke="#3B3834" stroke-width="2.5" stroke-linecap="round" />
+  <!-- Forelegs -->
+  <rect x="148" y="246" width="22" height="100" rx="10" fill="#7D7870" />
+  <rect x="210" y="246" width="22" height="100" rx="10" fill="#7D7870" />
+  <!-- Placeholder pill -->
+  <rect x="108" y="428" width="164" height="24" rx="12" fill="#FAF6F0" fill-opacity="0.92" />
+  <text x="190" y="444" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#615E56">Placeholder: Stonework</text>
+</svg>
