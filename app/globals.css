@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-warm-ivory: 246 240 230;
+  --color-charcoal: 43 41 39;
+  --color-terracotta: 168 73 46;
+  --color-muted-brass: 176 141 87;
+  --color-natural-wood: 139 107 74;
+
+  --color-surface: 246 240 230;
+  --color-surface-container-low: 250 246 240;
+  --color-surface-container: 237 229 216;
+  --color-surface-container-high: 228 218 203;
+  --color-on-surface: 43 41 39;
+  --color-on-surface-muted: 97 94 86;
+
+  --color-primary: 168 73 46;
+  --color-on-primary: 255 255 255;
+  --color-primary-hover: 142 59 35;
+
+  --color-secondary: 139 107 74;
+  --color-on-secondary: 255 255 255;
+
+  --color-tertiary: 176 141 87;
+  --color-on-tertiary: 29 27 22;
+
+  --color-outline: 176 141 87;
+  --color-outline-variant: 203 198 188;
+
+  --gradient-cta: linear-gradient(90deg, #a8492e 0%, #8b6b4a 100%);
+  --gradient-stage: radial-gradient(
+    circle at 52% 40%,
+    #faf6f0 28%,
+    #f6f0e6 70%,
+    #ede5d8 100%
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--color-surface-container));
+    color: rgb(var(--color-on-surface));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-primary));
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
